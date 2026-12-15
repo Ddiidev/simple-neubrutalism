@@ -112,7 +112,6 @@ aside h2 { margin-bottom: 8px; }
 .bar svg { width: 16px; }
 #reset { background: #fffdf5; }
 #preview { display: block; width: 100%; border: 0; height: 246px; border-radius: 0; background: var(--paper); }
-#preview[data-example="area"] { height: 366px; }
 #hint, #editor-help { font-size: .9rem; line-height: 1.45; }
 #hint { border-top: 2px dashed var(--border-color); padding: 12px 18px; border-radius: 0; }
 .editor { margin-top: 24px; background: #24232b; }

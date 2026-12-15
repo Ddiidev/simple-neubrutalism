@@ -20,7 +20,7 @@ Escolha um exemplo, edite o HTML e ajuste a borda e o raio. **Copiar HTML** gera
 | [Avisos](https://ddiidev.github.io/simple-neubrutalism/playground/#status) | Badges, tooltip por foco ou mouse e toast com Popover |
 | [Cards e grid](https://ddiidev.github.io/simple-neubrutalism/playground/#layout) | Colunas responsivas, espaçamento e variantes de cartão |
 | [Gráficos](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) | Colunas, barras horizontais e rosca |
-| [Gráfico de área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) | Maré e tempo com curva, destaques e leituras por horário |
+| [Gráfico de área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) | Sessões de foco por dia com os valores sobre a curva |
 | [Modificadores](https://ddiidev.github.io/simple-neubrutalism/playground/#utilities) | Borda, raio e sombra combinados |
 | [CSS isolado](https://ddiidev.github.io/simple-neubrutalism/playground/#scoped) | O mesmo botão dentro e fora de um contêiner `nbtl` |
 
@@ -82,23 +82,20 @@ Troque `columns` por `bars` para exibir a mesma lista na horizontal. Defina `--v
 
 ### Gráfico de área
 
-O [exemplo de maré e tempo](https://ddiidev.github.io/simple-neubrutalism/playground/#area) usa dados ilustrativos. O módulo `chart.js` desenha a curva em SVG e calcula as posições a partir de `value`. Passe o mouse, toque ou use Tab para consultar os valores.
+O [gráfico de área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) usa as mesmas sessões de foco dos exemplos de colunas e barras. O módulo `chart.js` desenha a curva e mostra o número de cada ponto a partir de `value`.
 
 ```html
 <script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/chart.js"></script>
-<nb-chart chart="area" min="0" max="2" unit="m" lang="pt-BR">
-  <h3>Maré e tempo ao longo do dia</h3>
-  <mark from="14" to="17">Melhor horário</mark>
-  <span x="16.4">agora</span>
-  <data x="6" value="1.46" label="6h">27°</data>
-  <data x="8.13" value="1.77" label="8h" note="Alta 8h08" below>29°</data>
-  <data x="12" value="0.96" label="12h">31°</data>
-  <data x="14.03" value="0.68" label="14h" note="Baixa 14h02">31°</data>
-  <data x="18" value="1.51" label="18h">28°</data>
+<nb-chart chart="area" aria-label="Sessões de foco por dia" max="10">
+  <data value="4">Seg</data>
+  <data value="7" style="--point-color: #bca4ff">Ter</data>
+  <data value="5">Qua</data>
+  <data value="9" style="--point-color: #76d9a6">Qui</data>
+  <data value="6">Sex</data>
 </nb-chart>
 ```
 
-Use pelo menos dois valores entre `min` e `max` (padrão de 0 a 100). Informe `x` em ordem crescente ou omita em todos os pontos para espaçá-los igualmente. Neste exemplo, `x`, `from` e `to` usam horas decimais. O marcador “agora” é fixo. O conteúdo de cada `data` aparece acima da curva. Use `note` para manter uma leitura visível e `below` para colocá-la abaixo do ponto. Personalize com `--chart-height`, `--chart-color` e `--chart-gutter` (espaço para o eixo vertical).
+Use pelo menos dois valores entre `min` e `max` (padrão de 0 a 100). Cada `data` contém o rótulo do ponto. Use `--chart-color` para a área, `--point-color` para destacar um ponto e `--chart-height` para ajustar a altura.
 
 ### Estilos isolados (scoped)
 

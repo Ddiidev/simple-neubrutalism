@@ -47,6 +47,7 @@ test('charts, independent modifiers and legacy utilities ship in every CSS bundl
     const css = normalized(file);
     for (const marker of [
       '[chart=bars]', '[chart=columns]', '[chart=donut]', '[chart=area]', '--value', '--max',
+      '--chart-color', '--point-color',
       '[border=none]', '[border=dotted]', '[border=dashed]', '[radius=none]', '[radius=full]',
       '[shadow=none]', '[shadow=sm]', '[shadow=md]', '[shadow=lg]',
       '.rounded-full', '[no-rounded]', '[no-border]', '[dots]', '[dashed]'

@@ -52,9 +52,7 @@
 
       const doc = chart.ownerDocument;
       const unit = chart.getAttribute('unit');
-      const options = {
-        minimumFractionDigits: (max - min) % 4 ? 1 : 0, maximumFractionDigits: 2
-      };
+      const options = { maximumFractionDigits: 2 };
       let format;
       try {
         format = new Intl.NumberFormat(chart.closest('[lang]')?.lang || document.documentElement.lang || undefined, options);
@@ -64,7 +62,7 @@
       const value = n => format.format(n) + (unit ? ' ' + unit : '');
       const plot = doc.createElement('div');
       plot.className = 'nb-plot';
-      const hasHeader = samples.some(el => el.textContent.trim() || el.children.length);
+      const hasHeader = samples.some(el => el.hasAttribute('label') && (el.textContent.trim() || el.children.length));
       if (hasHeader) plot.classList.add('nb-has-header');
       function label(parent, name, text) {
         const span = doc.createElement('span');
@@ -72,13 +70,6 @@
         span.textContent = text;
         parent.append(span);
         return span;
-      }
-      for (let i = 0; i <= 4; i++) {
-        const guide = label(plot, 'nb-guide', '');
-        guide.style.bottom = (i * 25) + '%';
-        const tick = label(plot, 'nb-gridline', value(min + i * (max - min) / 4));
-        tick.style.bottom = (i * 25) + '%';
-        tick.setAttribute('aria-hidden', 'true');
       }
 
       for (const band of chart.querySelectorAll(':scope > mark[from][to]')) {
@@ -97,12 +88,9 @@
       svg.setAttribute('viewBox', '0 0 100 100');
       svg.setAttribute('preserveAspectRatio', 'none');
       svg.setAttribute('aria-hidden', 'true');
-      const line = curve(points);
-      for (const d of [line + ' V100 H0 Z', line]) {
-        const path = doc.createElementNS(svg.namespaceURI, 'path');
-        path.setAttribute('d', d);
-        svg.append(path);
-      }
+      const path = doc.createElementNS(svg.namespaceURI, 'path');
+      path.setAttribute('d', curve(points) + ' V100 H0 Z');
+      svg.append(path);
       plot.append(svg);
 
       for (const marker of chart.querySelectorAll(':scope > span[x]')) {
@@ -114,17 +102,19 @@
 
       samples.forEach((el, i) => {
         const { x, y } = points[i];
-        if (y < 18 && !el.hasAttribute('note')) el.setAttribute('below', '');
         el.style.left = x + '%';
         el.style.setProperty('--point-y', y + '%');
         el.tabIndex = 0;
-        if (hasHeader) {
+        const tick = el.getAttribute('label') || el.textContent.trim() || xs[i];
+        if (hasHeader && el.hasAttribute('label')) {
           const header = doc.createElement('span');
           header.className = 'nb-header';
           header.append(...el.childNodes);
           el.append(header);
+        } else {
+          el.replaceChildren();
         }
-        label(el, 'nb-tick', el.getAttribute('label') || xs[i]);
+        label(el, 'nb-tick', tick);
         const caption = label(el, 'nb-reading', value(el.value));
         if (el.hasAttribute('note')) {
           const title = doc.createElement('strong');

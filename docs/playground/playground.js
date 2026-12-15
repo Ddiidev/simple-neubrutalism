@@ -1,51 +1,27 @@
+const sessions = [
+  ['Seg', 4],
+  ['Ter', 7, '#bca4ff'],
+  ['Qua', 5],
+  ['Qui', 9, '#76d9a6'],
+  ['Sex', 6]
+];
+
 function sessionChart(type) {
-  return `<ul chart="${type}" aria-label="Sessões de foco por dia" style="--max: 10">
-  <li style="--value: 4">Seg <strong>4</strong></li>
-  <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
-  <li style="--value: 5">Qua <strong>5</strong></li>
-  <li style="--value: 9; --chart-color: #76d9a6">Qui <strong>9</strong></li>
-  <li style="--value: 6">Sex <strong>6</strong></li>
-</ul>`;
+  const area = type === 'area';
+  const tag = area ? 'nb-chart' : 'ul';
+  const scale = area ? 'max="10"' : 'style="--max: 10"';
+  const points = sessions.map(([day, value, color]) => {
+    if (area) {
+      const style = color ? ` style="--point-color: ${color}"` : '';
+      return `  <data value="${value}"${style}>${day}</data>`;
+    }
+    const fill = color ? `; --chart-color: ${color}` : '';
+    return `  <li style="--value: ${value}${fill}">${day} <strong>${value}</strong></li>`;
+  });
+  return `<${tag} chart="${type}" aria-label="Sessões de foco por dia" ${scale}>
+${points.join('\n')}
+</${tag}>`;
 }
-
-const tideChart = `<nb-chart chart="area" min="0" max="2" unit="m" lang="pt-BR"
-          style="--font-family: Arial, sans-serif">
-  <h3>Maré e tempo ao longo do dia</h3>
-  <mark from="14" to="17">Melhor horário</mark>
-  <span x="16.4">agora</span>
-
-  <data x="6" value="1.46" label="6h">
-    <svg width="21" height="21" aria-label="Chuva"><use href="#chuva"/></svg>27°
-  </data>
-  <data x="8.13" value="1.77" label="8h" note="Alta 8h08" below>
-    <svg width="21" height="21" aria-label="Chuva"><use href="#chuva"/></svg>29°
-  </data>
-  <data x="10" value="1.52" label="10h">
-    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
-  </data>
-  <data x="12" value="0.96" label="12h">
-    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
-  </data>
-  <data x="14.03" value="0.68" label="14h" note="Baixa 14h02">
-    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
-  </data>
-  <data x="16" value="1.01" label="16h">
-    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>29°
-  </data>
-  <data x="18" value="1.51" label="18h">
-    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>28°
-  </data>
-</nb-chart>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <circle cx="12" cy="12" r="4"/>
-    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-  </symbol>
-  <symbol id="chuva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-    <path d="M5 15a6 6 0 1 1 10-7 5 5 0 0 1 5 8M8 14v2m4-1v2m4-3v2M8 20v.5m4 .5v1m4-2v.5"/>
-  </symbol>
-</svg>`;
 
 const examples = {
   buttons: {
@@ -137,8 +113,8 @@ const examples = {
   },
   area: {
     title: 'Gráficos',
-    hint: 'Dados ilustrativos. Toque em um horário ou use Tab para ver a altura. Edite value para mudar a curva e from e to para ajustar a faixa.',
-    html: tideChart
+    hint: 'Sessões de foco por dia. Mude value de 5 para 8 na quarta-feira e veja a curva subir.',
+    html: sessionChart('area')
   },
   utilities: {
     title: 'Modificadores',
@@ -207,7 +183,6 @@ function render() {
     template.content.querySelectorAll('nb-chart').forEach(chart => Chart?.render(chart));
     html = template.innerHTML;
   }
-  preview.dataset.example = current;
   preview.srcdoc = `<!doctype html>
 <html lang="pt-BR" class="${dark ? 'dark-mode' : ''}">
 <head>

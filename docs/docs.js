@@ -17,7 +17,7 @@ const docsSearchAliases = {
   examples: ['demo', 'live preview', 'playground', 'tomatempo'],
   scoped: ['scoped', 'isolated', 'nbtl', 'local', 'isolation'],
   controls: ['switch', 'range', 'slider', 'progress', 'toast', 'tooltip', 'feedback'],
-  charts: ['chart', 'bars', 'columns', 'donut', 'area', 'line', 'tide', 'maré', 'graphs', 'gráficos'],
+  charts: ['chart', 'bars', 'columns', 'donut', 'area', 'área', 'line', 'graphs', 'gráficos'],
   'getting-started': ['install', 'installation', 'setup', 'import', 'loader', 'head', 'css', 'javascript'],
   button: ['buttons', 'action', 'cta', 'click'],
   input: ['field', 'form', 'text', 'password', 'number'],

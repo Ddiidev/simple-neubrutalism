@@ -1,12 +1,12 @@
 /* Numeric scale shared by bars, columns and single-value doughnuts. */
 [chart="bars"] > li,
 [chart="columns"] > li,
-[chart="donut"] {
+[chart="donut"]:where(:not(nb-chart)) {
   --ratio: clamp(0, var(--value, 0) / max(.000001, var(--max, 100)), 1);
 }
 
-[chart="bars"],
-[chart="columns"] {
+[chart="bars"]:where(:not(nb-chart)),
+[chart="columns"]:where(:not(nb-chart)) {
   display: grid;
   gap: var(--nb-spacing-md);
   list-style: none;
@@ -22,10 +22,10 @@
   background: var(--chart-color, var(--primary-color));
   border-radius: var(--nb-radius);
   /* Inset borders keep a zero value at zero pixels. */
-  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-shadow-sm);
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, var(--nb-shadow-sm));
 }
 
-[chart="bars"] {
+[chart="bars"]:where(:not(nb-chart)) {
   grid-template-columns: fit-content(32%) minmax(0, 1fr) max-content;
 }
 
@@ -42,7 +42,7 @@
   height: 1.65rem;
 }
 
-[chart="columns"] {
+[chart="columns"]:where(:not(nb-chart)) {
   --plot-height: var(--chart-height, 7rem);
   grid-auto-flow: column;
   grid-auto-columns: minmax(2.5rem, 1fr);
@@ -75,7 +75,7 @@
   bottom: calc(var(--plot-height) * var(--ratio) + .35rem);
 }
 
-[chart="donut"] {
+[chart="donut"]:where(:not(nb-chart)) {
   display: grid;
   place-items: center;
   width: min(100%, var(--chart-size, 9rem));
@@ -84,7 +84,7 @@
   border: var(--nb-border-width) solid var(--border-color);
   border-radius: 50%;
   background: conic-gradient(var(--chart-color, var(--primary-color)) calc(100% * var(--ratio)), var(--none-color) 0);
-  box-shadow: var(--nb-shadow-md);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-md));
 }
 
 [chart="donut"] > strong {
@@ -99,18 +99,92 @@
   font-size: 1.3rem;
 }
 
-/* A single filled path with HTML values, sized independently of the curve. */
-nb-chart[chart="area"] {
+/* Keep source values readable until a chart has been rendered. */
+nb-chart {
   display: block;
   container-type: inline-size;
   color: var(--font-color);
   font-size: .9rem;
-  padding: .25rem;
 }
 
-nb-chart[chart="area"] > data { display: block; }
-nb-chart[chart="area"] > data::before { content: attr(label) " "; }
-nb-chart[chart="area"] > data::after { content: " " attr(value); }
+nb-chart > data { display: block; }
+nb-chart > data::before { content: attr(label) " "; }
+nb-chart > data::after { content: " " attr(value); }
+nb-chart:has(> .nb-chart-view) > :is(data, mark[from][to], span[x]) { display: none; }
+
+/* Apply modifiers to the shapes, not to a box around the entire plot. */
+nb-chart[shadow] { box-shadow: none !important; }
+nb-chart[shadow="none"] { --nb-chart-shadow: 0 0 transparent; }
+nb-chart[shadow="sm"] { --nb-chart-shadow: var(--nb-shadow-sm); }
+nb-chart[shadow="md"] { --nb-chart-shadow: var(--nb-shadow-md); }
+nb-chart[shadow="lg"] { --nb-chart-shadow: var(--nb-shadow-lg); }
+nb-chart[radius="none"] { --nb-radius: 0; --point-radius: 0; }
+nb-chart[radius="full"] { --nb-radius: 9999px; }
+
+nb-chart .nb-donut {
+  display: grid;
+  justify-items: center;
+  gap: var(--nb-spacing-md);
+  padding: var(--nb-spacing-sm);
+}
+nb-chart .nb-donut:has(.nb-legend) {
+  grid-template-columns: min(45%, var(--chart-size, 9rem)) minmax(0, max-content);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 6cqi, 2.5rem);
+}
+nb-chart .nb-donut > [chart="donut"] { position: relative; }
+nb-chart .nb-donut strong { position: relative; }
+nb-chart .nb-donut > [chart="donut"] > strong {
+  align-content: center;
+  font-size: clamp(1rem, 5cqi, 1.3rem);
+}
+nb-chart .nb-donut small {
+  font-size: .65em;
+  font-weight: normal;
+}
+nb-chart .nb-divider {
+  position: absolute;
+  top: 0;
+  width: var(--nb-border-width);
+  height: 50%;
+  transform-origin: 50% 100%;
+  background: var(--border-color);
+  border-radius: 0;
+}
+nb-chart .nb-divider:only-of-type { display: none; }
+
+nb-chart .nb-legend {
+  display: grid;
+  gap: var(--nb-spacing-sm);
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+nb-chart .nb-legend > li {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nb-spacing-sm);
+  overflow-wrap: anywhere;
+}
+nb-chart .nb-legend > li::before {
+  content: "";
+  aspect-ratio: 1;
+  background: var(--segment-color);
+  border: min(var(--nb-border-width), 2px) solid var(--border-color);
+  border-radius: min(var(--nb-radius), 4px);
+}
+nb-chart .nb-legend strong { padding-left: .6em; }
+
+@container (max-width: 380px) {
+  nb-chart .nb-donut { font-size: .8rem; padding-inline: .25rem; }
+  nb-chart .nb-legend strong { padding-left: 0; }
+}
+
+/* A single filled path with HTML values, sized independently of the curve. */
+nb-chart[chart="area"] { padding: .25rem; }
 
 nb-chart .nb-plot {
   position: relative;
@@ -128,12 +202,12 @@ nb-chart .nb-plot > svg {
   stroke: var(--border-color);
   stroke-width: var(--nb-border-width);
   stroke-linejoin: round;
-  filter: drop-shadow(var(--nb-shadow-sm));
+  filter: drop-shadow(var(--nb-chart-shadow, var(--nb-shadow-sm)));
 }
 
 nb-chart .nb-plot > svg path { vector-effect: non-scaling-stroke; }
 
-nb-chart .nb-plot > data {
+nb-chart .nb-plot > .nb-sample {
   position: absolute;
   top: 0;
   height: 100%;
@@ -160,21 +234,21 @@ nb-chart .nb-reading {
   color: var(--on-primary-color);
   background: var(--point-color, white);
   border: var(--nb-border-width) solid var(--border-color);
-  border-radius: 9999px;
-  box-shadow: var(--nb-shadow-sm);
+  border-radius: var(--point-radius, 9999px);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-sm));
 }
 
-nb-chart .nb-plot > data:is(:hover, :focus) { z-index: 1; }
-nb-chart .nb-plot > data:focus-visible { outline: none; }
-nb-chart .nb-plot > data:focus-visible .nb-reading {
+nb-chart .nb-plot > .nb-sample:is(:hover, :focus) { z-index: 1; }
+nb-chart .nb-plot > .nb-sample:focus-visible { outline: none; }
+nb-chart .nb-plot > .nb-sample:focus-visible .nb-reading {
   outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
-nb-chart .nb-plot > data:is(:hover, :focus) .nb-reading {
+nb-chart .nb-plot > .nb-sample:is(:hover, :focus) .nb-reading {
   background: var(--secondary-color);
-  box-shadow: var(--nb-shadow-md);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-md));
 }
-nb-chart .nb-plot > data:is(:hover, :focus) .nb-tick { font-weight: bold; }
+nb-chart .nb-plot > .nb-sample:is(:hover, :focus) .nb-tick { font-weight: bold; }
 
 /* Optional annotations use the same theme as the data points. */
 nb-chart .nb-plot.nb-has-header { margin-top: 7em; }
@@ -184,11 +258,11 @@ nb-chart .nb-header {
   justify-items: center;
   gap: .35em;
 }
-nb-chart data[note] .nb-reading {
+nb-chart .nb-sample[note] .nb-reading {
   border-radius: var(--nb-radius);
   transform: translate(-50%, -100%);
 }
-nb-chart data[note][below] .nb-reading { transform: translate(-50%, 0); }
+nb-chart .nb-sample[note][below] .nb-reading { transform: translate(-50%, 0); }
 nb-chart .nb-plot > mark, nb-chart .nb-plot > span[x] {
   position: absolute;
   inset-block: 0;

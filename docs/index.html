@@ -537,58 +537,64 @@ btn.addEventListener('click', () => {
   <!-- ========== CHARTS ========== -->
   <section id="charts" class="docs-section">
     <h2><i data-lucide="chart-column"></i> Charts</h2>
-    <p class="desc">Use <a href="./playground/index.html#charts">columns</a> or <a href="./playground/index.html#bars">horizontal bars</a> to compare values. A <a href="./playground/index.html#donut">donut</a> shows one part of a whole. All three work with CSS alone.</p>
+    <p class="desc">Choose a chart type below to update the preview and the HTML. To edit the data, open <a href="./playground/index.html#charts">columns</a>, <a href="./playground/index.html#bars">bars</a>, <a href="./playground/index.html#area">area</a> or <a href="./playground/index.html#donut">donut</a> in the playground. Switching types keeps your edits.</p>
     <div class="preview-box">
       <div class="preview-header">Focus sessions · sample data</div>
       <div class="preview-content stack">
-        <ul chart="columns" aria-label="Focus sessions by day" style="--max: 10">
-          <li style="--value: 4">Mon <strong>4</strong></li>
-          <li style="--value: 7; --chart-color: #bca4ff">Tue <strong>7</strong></li>
-          <li style="--value: 5">Wed <strong>5</strong></li>
-          <li style="--value: 9; --chart-color: #76d9a6">Thu <strong>9</strong></li>
-          <li style="--value: 6">Fri <strong>6</strong></li>
-        </ul>
-      </div>
-    </div>
-    <p class="desc">Set a positive <code>--max</code> (default 100). Use a number for <code>--value</code> and keep the visible value in <code>strong</code> in sync. Customize the fill with <code>--chart-color</code>, the column height with <code>--chart-height</code> and the donut diameter with <code>--chart-size</code>.</p>
-    <div class="code-box">
-      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
-      <pre><code class="lang-html">&lt;!-- Change bars to columns for a vertical chart. --&gt;
-&lt;ul chart="bars" aria-label="Focus sessions by day" style="--max: 10"&gt;
-  &lt;li style="--value: 4"&gt;Mon &lt;strong&gt;4&lt;/strong&gt;&lt;/li&gt;
-  &lt;li style="--value: 7; --chart-color: #bca4ff"&gt;Tue &lt;strong&gt;7&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;figure class="text-center"&gt;
-  &lt;div chart="donut" style="--value: 75"&gt;&lt;strong&gt;75%&lt;/strong&gt;&lt;/div&gt;
-  &lt;figcaption&gt;Weekly goal&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre>
-    </div>
-    <h3>Area chart</h3>
-    <p class="desc">Use <code>chart.js</code> to draw a curve through the same five values. Change a <code>value</code> in the <a href="./playground/index.html#area">area chart playground</a> to update both the point and its label.</p>
-    <div class="preview-box">
-      <div class="preview-header">Focus sessions · sample data</div>
-      <div class="preview-content stack">
-        <nb-chart chart="area" aria-label="Focus sessions by day" max="10">
+        <select id="chart-type" aria-label="Chart type">
+          <option value="columns">Columns</option>
+          <option value="bars">Bars</option>
+          <option value="area">Area</option>
+          <option value="donut">Donut</option>
+        </select>
+        <nb-chart chart="columns" aria-label="Focus sessions by day" max="10">
           <data value="4">Mon</data>
-          <data value="7" style="--point-color: #bca4ff">Tue</data>
+          <data value="7" color="#bca4ff">Tue</data>
           <data value="5">Wed</data>
-          <data value="9" style="--point-color: #76d9a6">Thu</data>
+          <data value="9" color="#76d9a6">Thu</data>
           <data value="6">Fri</data>
         </nb-chart>
       </div>
     </div>
-    <p class="desc">Set the range with <code>min</code> and <code>max</code> (defaults to 0–100). Use at least two points. Set <code>--chart-color</code> on the chart to change the fill or <code>--point-color</code> on a single point to highlight it.</p>
+    <p class="desc">Load the stylesheet and <code>chart.js</code> once. The default range is 0 to 100. Set <code>min</code> and <code>max</code> to change it and <code>unit</code> to label values. Set <code>color</code> on the chart or an individual point. Use <code>shadow</code> for depth and <code>radius</code> for bar corners or area markers.</p>
     <div class="code-box">
       <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
       <pre><code class="lang-html">&lt;script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/chart.js"&gt;&lt;/script&gt;
-&lt;nb-chart chart="area" aria-label="Focus sessions by day" max="10"&gt;
+&lt;nb-chart chart="columns" aria-label="Focus sessions by day" max="10"&gt;
   &lt;data value="4"&gt;Mon&lt;/data&gt;
-  &lt;data value="7" style="--point-color: #bca4ff"&gt;Tue&lt;/data&gt;
+  &lt;data value="7" color="#bca4ff"&gt;Tue&lt;/data&gt;
   &lt;data value="5"&gt;Wed&lt;/data&gt;
-  &lt;data value="9" style="--point-color: #76d9a6"&gt;Thu&lt;/data&gt;
+  &lt;data value="9" color="#76d9a6"&gt;Thu&lt;/data&gt;
   &lt;data value="6"&gt;Fri&lt;/data&gt;
 &lt;/nb-chart&gt;</code></pre>
+    </div>
+    <h3>Donut charts</h3>
+    <p class="desc">With multiple values, each slice represents its share of the sum. The center shows the total and the legend lists every value. With one value, the ring shows progress between <code>min</code> and <code>max</code>.</p>
+    <div class="preview-box">
+      <div class="preview-header">Progress toward a goal</div>
+      <div class="preview-content stack">
+        <nb-chart chart="donut" max="20" color="#76d9a6">
+          <data value="15">Weekly goal</data>
+        </nb-chart>
+      </div>
+    </div>
+    <div class="code-box">
+      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;nb-chart chart="donut" max="20" color="#76d9a6"&gt;
+  &lt;data value="15"&gt;Weekly goal&lt;/data&gt;
+&lt;/nb-chart&gt;</code></pre>
+    </div>
+    <h3>CSS-only charts</h3>
+    <p class="desc">With only the stylesheet, use a list for bars or columns and a <code>div</code> for a progress ring. Keep the text in <code>strong</code> in sync with <code>--value</code>. The area chart requires the script.</p>
+    <div class="code-box">
+      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;!-- Switch bars to columns to change orientation. --&gt;
+&lt;ul chart="bars" style="--max: 10" aria-label="Focus sessions by day"&gt;
+  &lt;li style="--value: 4"&gt;Mon &lt;strong&gt;4&lt;/strong&gt;&lt;/li&gt;
+  &lt;li style="--value: 7; --chart-color: #bca4ff"&gt;Tue &lt;strong&gt;7&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div chart="donut" style="--value: 75"&gt;&lt;strong&gt;75%&lt;/strong&gt;&lt;/div&gt;</code></pre>
     </div>
   </section>
 

@@ -19,8 +19,7 @@ Escolha um exemplo, edite o HTML e ajuste a borda e o raio. **Copiar HTML** gera
 | [Controles](https://ddiidev.github.io/simple-neubrutalism/playground/#controls) | Volume, interruptor e barra de progresso |
 | [Avisos](https://ddiidev.github.io/simple-neubrutalism/playground/#status) | Badges, tooltip por foco ou mouse e toast com Popover |
 | [Cards e grid](https://ddiidev.github.io/simple-neubrutalism/playground/#layout) | Colunas responsivas, espaçamento e variantes de cartão |
-| [Gráficos](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) | Colunas, barras horizontais e rosca |
-| [Gráfico de área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) | Sessões de foco por dia com os valores sobre a curva |
+| [Gráficos](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) | Colunas, barras, área e rosca com `nb-chart` |
 | [Modificadores](https://ddiidev.github.io/simple-neubrutalism/playground/#utilities) | Borda, raio e sombra combinados |
 | [CSS isolado](https://ddiidev.github.io/simple-neubrutalism/playground/#scoped) | O mesmo botão dentro e fora de um contêiner `nbtl` |
 
@@ -62,40 +61,45 @@ Combine `border` (`none`, `dotted`, `dashed`), `radius` (`none`, `full`) e `shad
 
 O grupo desenha uma única sombra externa. Aplique `shadow` ao contêiner. Os modificadores antigos continuam disponíveis, inclusive `.rounded-full`. O atributo legado `no-border` remove a borda e a sombra. Já `border="none"` preserva a sombra.
 
-### Gráficos em CSS
+### Gráficos com `nb-chart`
 
-Use [colunas](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) ou [barras](https://ddiidev.github.io/simple-neubrutalism/playground/#bars) para comparar valores e uma [rosca](https://ddiidev.github.io/simple-neubrutalism/playground/#donut) para indicar uma fração do total.
-
-```html
-<ul chart="columns" style="--max: 10" aria-label="Sessões por dia">
-  <li style="--value: 4">Seg <strong>4</strong></li>
-  <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
-</ul>
-
-<figure class="text-center">
-  <div chart="donut" style="--value: 75"><strong>75%</strong></div>
-  <figcaption>Meta semanal</figcaption>
-</figure>
-```
-
-Troque `columns` por `bars` para exibir a mesma lista na horizontal. Defina `--value` como número e `--max` como um total positivo (padrão 100). Mantenha o texto de `strong` sincronizado com o valor para que os dados sejam legíveis mesmo sem CSS. Ajuste a altura das colunas com `--chart-height` e o diâmetro da rosca com `--chart-size`.
-
-### Gráfico de área
-
-O [gráfico de área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) usa as mesmas sessões de foco dos exemplos de colunas e barras. O módulo `chart.js` desenha a curva e mostra o número de cada ponto a partir de `value`.
+O [playground](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) usa uma única estrutura para colunas, barras, área e rosca. Troque apenas `chart` e os mesmos dados continuam disponíveis nos quatro formatos.
 
 ```html
 <script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/chart.js"></script>
-<nb-chart chart="area" aria-label="Sessões de foco por dia" max="10">
+<nb-chart chart="columns" aria-label="Sessões de foco por dia" max="10">
   <data value="4">Seg</data>
-  <data value="7" style="--point-color: #bca4ff">Ter</data>
+  <data value="7" color="#bca4ff">Ter</data>
   <data value="5">Qua</data>
-  <data value="9" style="--point-color: #76d9a6">Qui</data>
+  <data value="9" color="#76d9a6">Qui</data>
   <data value="6">Sex</data>
 </nb-chart>
 ```
 
-Use pelo menos dois valores entre `min` e `max` (padrão de 0 a 100). Cada `data` contém o rótulo do ponto. Use `--chart-color` para a área, `--point-color` para destacar um ponto e `--chart-height` para ajustar a altura.
+Escolha [colunas](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) (`columns`), [barras](https://ddiidev.github.io/simple-neubrutalism/playground/#bars) (`bars`), [área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) (`area`) ou [rosca](https://ddiidev.github.io/simple-neubrutalism/playground/#donut) (`donut`). Você também pode trocar o tipo com `grafico.setAttribute('chart', 'bars')`. Alterações posteriores nos elementos `data` atualizam a visualização.
+
+Use `min` e `max` para ajustar a escala (padrão de 0 a 100) e `unit` para mostrar a unidade de medida. A área precisa de pelo menos dois pontos. Aplique `color` ao gráfico ou a um ponto específico. Os modificadores `shadow` e `radius` controlam a sombra e o arredondamento das barras, colunas e marcadores.
+
+Na rosca, vários valores não negativos formam fatias proporcionais à soma. A escala é ignorada e o centro mostra o total. Com um único valor, a rosca mostra o progresso na escala definida. Este exemplo exibe 75%.
+
+```html
+<nb-chart chart="donut" max="20" color="#76d9a6">
+  <data value="15">Meta semanal</data>
+</nb-chart>
+```
+
+### Gráficos só com CSS
+
+As listas de barras e colunas e a rosca de progresso continuam funcionando sem JavaScript. Troque `bars` por `columns` para mudar a orientação. Mantenha o texto de `strong` sincronizado com `--value`.
+
+```html
+<ul chart="bars" style="--max: 10" aria-label="Sessões de foco por dia">
+  <li style="--value: 4">Seg <strong>4</strong></li>
+  <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
+</ul>
+
+<div chart="donut" style="--value: 75"><strong>75%</strong></div>
+```
 
 ### Estilos isolados (scoped)
 
@@ -152,7 +156,7 @@ Os valores antigos `--border-size-default`, `--default-rounded-square` e `--box-
 npm install @mangarosa/simple-neubrutalism
 ```
 
-O pacote completo inclui o CSS e os módulos de modal, abas, seleção e data.
+O pacote completo inclui o CSS e os módulos de modal, abas, seleção e data. Para usar os gráficos com `nb-chart`, utilize o CSS e o módulo `chart.js` do GitHub Pages. Esses exemplos são mais recentes que a versão 1.0.3 do npm.
 
 ```html
 <script defer src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/neubrutalism.all.min.js"></script>

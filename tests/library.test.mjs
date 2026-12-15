@@ -47,7 +47,7 @@ test('charts, independent modifiers and legacy utilities ship in every CSS bundl
     const css = normalized(file);
     for (const marker of [
       '[chart=bars]', '[chart=columns]', '[chart=donut]', '[chart=area]', '--value', '--max',
-      '--chart-color', '--point-color',
+      '--chart-color', '--point-color', '.nb-chart-view', '.nb-legend',
       '[border=none]', '[border=dotted]', '[border=dashed]', '[radius=none]', '[radius=full]',
       '[shadow=none]', '[shadow=sm]', '[shadow=md]', '[shadow=lg]',
       '.rounded-full', '[no-rounded]', '[no-border]', '[dots]', '[dashed]'
@@ -57,7 +57,7 @@ test('charts, independent modifiers and legacy utilities ship in every CSS bundl
   }
 });
 
-test('area charts are available standalone and through both JavaScript entry points', () => {
+test('nb-chart is available standalone and through both JavaScript entry points', () => {
   for (const suffix of ['.js', '.min.js']) {
     assert.match(read('neubrutalism' + suffix), /tags\/chart\.js/);
     for (const file of ['tags/chart', 'neubrutalism.all']) {

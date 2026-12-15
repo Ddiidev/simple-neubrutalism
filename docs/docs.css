@@ -549,6 +549,12 @@ article[window].allow-overflow .pg-result {
   box-shadow: 2px 2px 0 var(--border-color);
 }
 
+#charts .preview-content.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#chart-type,
 .pg-controls .ctrl select {
   width: 100%;
   padding: 6px 10px;

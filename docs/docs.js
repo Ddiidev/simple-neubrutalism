@@ -8,6 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initCodeTabs();
   initCopyButtons();
   initPlaygrounds();
+  const chartType = document.querySelector('#chart-type');
+  chartType.addEventListener('change', () => {
+    document.querySelector('#charts nb-chart').setAttribute('chart', chartType.value);
+    const code = document.querySelector('#charts .code-box code');
+    code.textContent = code.textContent.replace(/chart="[^"]+"/, 'chart="' + chartType.value + '"');
+    highlightCode(code);
+  });
   initDemoModal();
   initColorMenu();
   window.lucide?.createIcons();
@@ -17,7 +24,7 @@ const docsSearchAliases = {
   examples: ['demo', 'live preview', 'playground', 'tomatempo'],
   scoped: ['scoped', 'isolated', 'nbtl', 'local', 'isolation'],
   controls: ['switch', 'range', 'slider', 'progress', 'toast', 'tooltip', 'feedback'],
-  charts: ['chart', 'bars', 'columns', 'donut', 'area', 'área', 'line', 'graphs', 'gráficos'],
+  charts: ['chart', 'nb-chart', 'bars', 'columns', 'donut', 'area', 'área', 'line', 'graphs', 'gráficos', 'rosca', 'barras', 'colunas'],
   'getting-started': ['install', 'installation', 'setup', 'import', 'loader', 'head', 'css', 'javascript'],
   button: ['buttons', 'action', 'cta', 'click'],
   input: ['field', 'form', 'text', 'password', 'number'],

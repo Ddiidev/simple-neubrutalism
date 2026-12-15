@@ -22,108 +22,204 @@
     return path;
   }
 
-  class NbChart extends HTMLElement {
-    connectedCallback() {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => NbChart.render(this), { once: true });
-      } else {
-        NbChart.render(this);
-      }
+  function element(doc, tag, className, text) {
+    const node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function colorOf(node) {
+    const color = node.getAttribute('color');
+    return color && CSS.supports('color', color) ? color : '';
+  }
+
+  function formatter(chart) {
+    const unit = chart.getAttribute('unit');
+    const lang = chart.closest('[lang]')?.lang || document.documentElement.lang || undefined;
+    let format;
+    try {
+      format = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+    } catch {
+      format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    }
+    return n => format.format(n) + (unit ? ' ' + unit : '');
+  }
+
+  // These lists use the same CSS as the standalone HTML examples.
+  function bars({ doc, type, samples, min, max, value }) {
+    const list = element(doc, 'ul');
+    list.setAttribute('chart', type);
+    list.style.setProperty('--max', max - min);
+    for (const sample of samples) {
+      const item = element(doc, 'li', '', sample.label + ' ');
+      item.style.setProperty('--value', sample.number - min);
+      if (sample.color) item.style.setProperty('--chart-color', sample.color);
+      item.append(element(doc, 'strong', '', value(sample.number)));
+      list.append(item);
+    }
+    return list;
+  }
+
+  const palette = ['var(--chart-color, var(--primary-color))', '#bca4ff', '#ff857b', '#76d9a6', '#81caff', '#ffa45e'];
+
+  function donut({ chart, doc, samples, min, max, value }) {
+    const view = element(doc, 'div', 'nb-donut');
+    const ring = element(doc, 'div');
+    ring.setAttribute('chart', 'donut');
+    view.append(ring);
+    if (samples.length === 1) {
+      const sample = samples[0];
+      ring.style.setProperty('--max', max - min);
+      ring.style.setProperty('--value', sample.number - min);
+      if (sample.color) ring.style.setProperty('--chart-color', sample.color);
+      const progress = Math.round((sample.number - min) / (max - min) * 100);
+      ring.append(element(doc, 'strong', '', chart.hasAttribute('unit') ? value(sample.number) : progress + '%'));
+      view.append(element(doc, 'span', 'nb-donut-label', sample.label));
+      return view;
     }
 
-    // Also accepts inert markup so the playground can preview without running user scripts.
+    const total = samples.reduce((sum, sample) => sum + sample.number, 0);
+    if (!Number.isFinite(total) || samples.some(sample => sample.number < 0)) return;
+    const legend = element(doc, 'ul', 'nb-legend');
+    const segments = [];
+    let sum = 0;
+    samples.forEach((sample, i) => {
+      const color = sample.color || palette[i % palette.length];
+      if (sample.number > 0) {
+        const start = sum / total;
+        sum += sample.number;
+        segments.push(`${color} ${start}turn ${sum / total}turn`);
+        const divider = element(doc, 'span', 'nb-divider');
+        divider.style.transform = 'rotate(' + start + 'turn)';
+        ring.append(divider);
+      }
+      const row = element(doc, 'li', '', sample.label);
+      row.style.setProperty('--segment-color', color);
+      row.append(element(doc, 'strong', '', value(sample.number)));
+      legend.append(row);
+    });
+    ring.style.background = total ? 'conic-gradient(' + segments.join(', ') + ')' : 'var(--none-color)';
+    const center = element(doc, 'strong', '', value(total));
+    center.prepend(element(doc, 'small', '', 'Total'));
+    ring.append(center);
+    view.append(legend);
+    return view;
+  }
+
+  function area({ chart, doc, samples, min, max, value }) {
+    const range = samples[samples.length - 1].x - samples[0].x;
+    if (!(range > 0) || !Number.isFinite(range)) return;
+    const percent = x => Math.max(0, Math.min(100, (x - samples[0].x) * 100 / range));
+    const points = samples.map(sample => ({
+      x: percent(sample.x),
+      y: 100 - (sample.number - min) * 100 / (max - min)
+    }));
+    if (points.some(({ x, y }, i) => !Number.isFinite(x + y) || (i && x <= points[i - 1].x))) return;
+
+    const plot = element(doc, 'div', 'nb-plot');
+    for (const source of chart.querySelectorAll(':scope > mark[from][to]')) {
+      const left = percent(Number(source.getAttribute('from')));
+      const right = percent(Number(source.getAttribute('to')));
+      if (!(right > left)) continue;
+      const band = element(doc, 'mark');
+      band.style.left = left + '%';
+      band.style.width = (right - left) + '%';
+      band.append(element(doc, 'span', 'nb-band-title', source.textContent));
+      plot.append(band);
+    }
+
+    const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = doc.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', curve(points) + ' V100 H0 Z');
+    svg.append(path);
+    plot.append(svg);
+
+    for (const source of chart.querySelectorAll(':scope > span[x]')) {
+      const x = Number(source.getAttribute('x'));
+      if (!Number.isFinite(x) || x < samples[0].x || x > samples[samples.length - 1].x) continue;
+      const marker = source.cloneNode(true);
+      marker.style.left = percent(x) + '%';
+      plot.append(marker);
+    }
+
+    samples.forEach(({ source, label, number, color }, i) => {
+      const el = element(doc, 'span', 'nb-sample');
+      const { x, y } = points[i];
+      el.style.left = x + '%';
+      el.style.setProperty('--point-y', y + '%');
+      const pointColor = color || source.style.getPropertyValue('--point-color');
+      if (pointColor) el.style.setProperty('--point-color', pointColor);
+      el.tabIndex = 0;
+      if (source.hasAttribute('label') && (source.textContent.trim() || source.children.length)) {
+        plot.classList.add('nb-has-header');
+        const header = element(doc, 'span', 'nb-header');
+        header.append(...source.cloneNode(true).childNodes);
+        el.append(header);
+      }
+      const caption = element(doc, 'span', 'nb-reading', value(number));
+      if (source.hasAttribute('note')) {
+        el.setAttribute('note', '');
+        el.toggleAttribute('below', source.hasAttribute('below'));
+        caption.prepend(element(doc, 'strong', '', source.getAttribute('note')));
+      }
+      el.append(element(doc, 'span', 'nb-tick', label), caption);
+      plot.append(el);
+    });
+    return plot;
+  }
+
+  const renderers = { columns: bars, bars, area, donut };
+
+  class NbChart extends HTMLElement {
+    connectedCallback() {
+      this.observer = new MutationObserver(() => this.update());
+      this.update();
+    }
+
+    disconnectedCallback() {
+      this.observer.disconnect();
+    }
+
+    update() {
+      this.observer.disconnect();
+      NbChart.render(this);
+      this.observer.observe(this, {
+        attributes: true, characterData: true, childList: true, subtree: true
+      });
+    }
+
+    // Keep the original data nodes intact. The playground also calls this on inert HTML.
     static render(chart) {
-      if (chart.getAttribute('chart') !== 'area') return;
-      const samples = Array.from(chart.querySelectorAll(':scope > data'));
+      chart.querySelector(':scope > .nb-chart-view')?.remove();
+      const type = chart.getAttribute('chart');
+      if (!Object.hasOwn(renderers, type)) return;
+      const samples = Array.from(chart.querySelectorAll(':scope > data'), (source, i) => {
+        const x = Number(source.getAttribute('x') ?? i);
+        return {
+          source, x, color: colorOf(source),
+          label: source.getAttribute('label') || source.textContent.trim() || String(x),
+          number: source.value?.trim() ? Number(source.value) : NaN
+        };
+      });
+      if (!samples.length || samples.some(s => !Number.isFinite(s.number))) return;
       const min = Number(chart.getAttribute('min') || 0);
       const max = Number(chart.getAttribute('max') || 100);
-      if (samples.length < 2 || !(max > min) || !Number.isFinite(max - min)) return;
-
-      const xs = samples.map((el, i) => Number(el.getAttribute('x') ?? i));
-      const range = xs[xs.length - 1] - xs[0];
-      if (!(range > 0) || !Number.isFinite(range)) return;
-      const percent = x => Math.max(0, Math.min(100, (x - xs[0]) * 100 / range));
-      const points = samples.map((el, i) => ({
-        x: percent(xs[i]),
-        y: 100 - (Number(el.value) - min) * 100 / (max - min)
-      }));
-      if (points.some(({ x, y }, i) => !Number.isFinite(x + y) || y < 0 || y > 100 ||
-        !samples[i].value?.trim() || (i && x <= points[i - 1].x))) return;
-
-      const doc = chart.ownerDocument;
-      const unit = chart.getAttribute('unit');
-      const options = { maximumFractionDigits: 2 };
-      let format;
-      try {
-        format = new Intl.NumberFormat(chart.closest('[lang]')?.lang || document.documentElement.lang || undefined, options);
-      } catch {
-        format = new Intl.NumberFormat(undefined, options);
+      if (type !== 'donut' || samples.length === 1) {
+        if (!(max > min) || !Number.isFinite(max - min)) return;
+        if (samples.some(s => s.number < min || s.number > max)) return;
       }
-      const value = n => format.format(n) + (unit ? ' ' + unit : '');
-      const plot = doc.createElement('div');
-      plot.className = 'nb-plot';
-      const hasHeader = samples.some(el => el.hasAttribute('label') && (el.textContent.trim() || el.children.length));
-      if (hasHeader) plot.classList.add('nb-has-header');
-      function label(parent, name, text) {
-        const span = doc.createElement('span');
-        span.className = name;
-        span.textContent = text;
-        parent.append(span);
-        return span;
-      }
-
-      for (const band of chart.querySelectorAll(':scope > mark[from][to]')) {
-        const left = percent(Number(band.getAttribute('from')));
-        const right = percent(Number(band.getAttribute('to')));
-        if (!(right > left)) continue;
-        band.style.left = left + '%';
-        band.style.width = (right - left) + '%';
-        const text = band.textContent;
-        band.replaceChildren();
-        label(band, 'nb-band-title', text);
-        plot.append(band);
-      }
-
-      const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-hidden', 'true');
-      const path = doc.createElementNS(svg.namespaceURI, 'path');
-      path.setAttribute('d', curve(points) + ' V100 H0 Z');
-      svg.append(path);
-      plot.append(svg);
-
-      for (const marker of chart.querySelectorAll(':scope > span[x]')) {
-        const x = Number(marker.getAttribute('x'));
-        if (!Number.isFinite(x) || x < xs[0] || x > xs[xs.length - 1]) continue;
-        marker.style.left = percent(x) + '%';
-        plot.append(marker);
-      }
-
-      samples.forEach((el, i) => {
-        const { x, y } = points[i];
-        el.style.left = x + '%';
-        el.style.setProperty('--point-y', y + '%');
-        el.tabIndex = 0;
-        const tick = el.getAttribute('label') || el.textContent.trim() || xs[i];
-        if (hasHeader && el.hasAttribute('label')) {
-          const header = doc.createElement('span');
-          header.className = 'nb-header';
-          header.append(...el.childNodes);
-          el.append(header);
-        } else {
-          el.replaceChildren();
-        }
-        label(el, 'nb-tick', tick);
-        const caption = label(el, 'nb-reading', value(el.value));
-        if (el.hasAttribute('note')) {
-          const title = doc.createElement('strong');
-          title.textContent = el.getAttribute('note');
-          caption.prepend(title);
-        }
-        plot.append(el);
+      const view = renderers[type]({
+        chart, doc: chart.ownerDocument, type, samples, min, max, value: formatter(chart)
       });
-      chart.append(plot);
+      if (!view) return;
+      const color = colorOf(chart);
+      if (color) view.style.setProperty('--chart-color', color);
+      view.classList.add('nb-chart-view');
+      chart.append(view);
     }
   }
   customElements.define('nb-chart', NbChart);

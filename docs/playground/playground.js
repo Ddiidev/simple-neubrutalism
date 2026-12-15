@@ -7,20 +7,13 @@ const sessions = [
 ];
 
 function sessionChart(type) {
-  const area = type === 'area';
-  const tag = area ? 'nb-chart' : 'ul';
-  const scale = area ? 'max="10"' : 'style="--max: 10"';
   const points = sessions.map(([day, value, color]) => {
-    if (area) {
-      const style = color ? ` style="--point-color: ${color}"` : '';
-      return `  <data value="${value}"${style}>${day}</data>`;
-    }
-    const fill = color ? `; --chart-color: ${color}` : '';
-    return `  <li style="--value: ${value}${fill}">${day} <strong>${value}</strong></li>`;
+    const highlight = color ? ` color="${color}"` : '';
+    return `  <data value="${value}"${highlight}>${day}</data>`;
   });
-  return `<${tag} chart="${type}" aria-label="Sessões de foco por dia" ${scale}>
+  return `<nb-chart chart="${type}" max="10" aria-label="Sessões de foco por dia">
 ${points.join('\n')}
-</${tag}>`;
+</nb-chart>`;
 }
 
 const examples = {
@@ -93,27 +86,22 @@ const examples = {
   },
   charts: {
     title: 'Gráficos',
-    hint: 'Sessões de foco por dia. Altere --value e o número em strong juntos. O limite da escala é --max.',
+    hint: 'Sessões de foco por dia. Troque o tipo acima e os mesmos dados serão preservados.',
     html: sessionChart('columns')
   },
   bars: {
     title: 'Gráficos',
-    hint: 'As barras usam a mesma escala das colunas. Experimente mudar --max de 10 para 20.',
+    hint: 'As barras usam a mesma escala e os mesmos dados das colunas.',
     html: sessionChart('bars')
   },
   donut: {
     title: 'Gráficos',
-    hint: 'A rosca representa uma parte do total. Altere --value e o texto central para testar outra porcentagem.',
-    html: `<figure class="text-center">
-  <div chart="donut" style="--value: 75; --chart-color: #76d9a6">
-    <strong>75%</strong>
-  </div>
-  <figcaption class="margin-top">Meta semanal</figcaption>
-</figure>`
+    hint: 'A rosca divide o total entre as fatias. Deixe um único valor para ver o progresso em relação a max.',
+    html: sessionChart('donut')
   },
   area: {
     title: 'Gráficos',
-    hint: 'Sessões de foco por dia. Mude value de 5 para 8 na quarta-feira e veja a curva subir.',
+    hint: 'A curva usa os mesmos pontos. Edite value e veja todas as visualizações mudarem.',
     html: sessionChart('area')
   },
   utilities: {
@@ -144,9 +132,11 @@ const examples = {
 
 const $ = selector => document.querySelector(selector);
 const editor = $('#editor');
-const preview = $('#preview');
+const previewTemplate = $('#preview').cloneNode(false);
 const adjustments = { radius: '--nb-radius', border: '--nb-border-width' };
 const drafts = new Map();
+const chartTypes = { charts: 'columns', bars: 'bars', donut: 'donut', area: 'area' };
+const isChart = slug => Object.hasOwn(chartTypes, slug);
 const hostedBase = 'https://ddiidev.github.io/simple-neubrutalism/';
 let current;
 let dark = false;
@@ -171,18 +161,28 @@ main { margin: 0 auto; width: min(88%, 680px); padding: 20px 0; overflow-wrap: a
 }
 
 // A local file needs its own origin to read adjacent CSS. Scripts remain blocked.
-if (location.protocol === 'file:') preview.sandbox.add('allow-same-origin');
+if (location.protocol === 'file:') previewTemplate.sandbox.add('allow-same-origin');
 
 function render() {
   const url = new URL('../' + stylesheet(), location.href);
   let html = editor.value;
-  if (current === 'area') {
+  if (isChart(current)) {
     const template = document.createElement('template');
     template.innerHTML = html;
+    const type = template.content.querySelector('nb-chart')?.getAttribute('chart');
+    const slug = Object.keys(chartTypes).find(key => chartTypes[key] === type);
+    if (slug && slug !== current) {
+      current = slug;
+      history.replaceState(null, '', '#' + current);
+      $('#hint').textContent = examples[current].hint;
+      setChartNavigation();
+    }
     const Chart = customElements.get('nb-chart');
     template.content.querySelectorAll('nb-chart').forEach(chart => Chart?.render(chart));
     html = template.innerHTML;
   }
+  // Navigating an existing iframe adds a history entry for every edit.
+  const preview = previewTemplate.cloneNode(false);
   preview.srcdoc = `<!doctype html>
 <html lang="pt-BR" class="${dark ? 'dark-mode' : ''}">
 <head>
@@ -196,35 +196,55 @@ function render() {
 </head>
 <body><main>${html}</main></body>
 </html>`;
+  $('#preview').replaceWith(preview);
+}
+
+function setChartNavigation() {
+  const types = $('#chart-types');
+  types.hidden = !isChart(current);
+  types.querySelectorAll('a').forEach(link => {
+    if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+// Change just the type, leaving the user's formatting and data untouched.
+function chartMarkupFor(markup, slug) {
+  const type = chartTypes[slug];
+  return markup.replace(/<nb-chart(?=\s|>)(?:"[^"]*"|'[^']*'|[^'">])*>/i, tag => {
+    const attr = /\schart\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i;
+    if (!attr.test(tag)) return tag.replace(/>$/, ` chart="${type}">`);
+    return tag.replace(attr, ` chart="${type}"`);
+  });
 }
 
 function chooseExample() {
   const slug = location.hash.slice(1);
   current = Object.hasOwn(examples, slug) ? slug : 'buttons';
   const example = examples[current];
-  editor.value = drafts.get(current) ?? example.html;
+  if (isChart(current)) {
+    const source = drafts.get('chart') ?? example.html;
+    editor.value = chartMarkupFor(source, current);
+    drafts.set('chart', editor.value);
+  } else {
+    editor.value = drafts.get(current) ?? example.html;
+  }
   $('#example-title').textContent = example.title;
   $('#hint').textContent = example.hint;
-  $('#editor-help').textContent = current === 'area'
-    ? 'A cópia inclui o CSS e o módulo chart.js, que desenha a curva. A prévia não executa scripts do editor.'
+  $('#editor-help').textContent = isChart(current)
+    ? 'A cópia inclui o CSS e o módulo chart.js. A prévia não executa scripts do editor.'
     : 'A cópia inclui o link do CSS e os ajustes. A prévia não executa scripts.';
   document.title = example.title + ' · Playground · Simple Neubrutalism';
-  const types = $('#chart-types');
-  const selected = types.querySelector('a[href="#' + current + '"]');
-  types.hidden = !selected;
-  types.querySelectorAll('a').forEach(link => {
-    if (link === selected) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
+  setChartNavigation();
   document.querySelectorAll('[data-example]').forEach(link => {
-    if (link.dataset.example === (selected ? 'charts' : current)) link.setAttribute('aria-current', 'page');
+    if (link.dataset.example === (isChart(current) ? 'charts' : current)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   render();
 }
 
 editor.addEventListener('input', () => {
-  drafts.set(current, editor.value);
+  drafts.set(isChart(current) ? 'chart' : current, editor.value);
   render();
 });
 
@@ -233,7 +253,7 @@ for (const id of Object.keys(adjustments)) {
 }
 
 $('#reset').onclick = () => {
-  drafts.delete(current);
+  drafts.delete(isChart(current) ? 'chart' : current);
   for (const id of Object.keys(adjustments)) {
     const control = $('#' + id);
     control.value = control.defaultValue;
@@ -272,7 +292,7 @@ $('#copy').onclick = () => {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${examples[current].title}</title>
-  <link rel="stylesheet" href="${hostedBase + stylesheet()}">${current === 'area' ? `\n  <script defer src="${hostedBase}tags/chart.js"></script>` : ''}
+  <link rel="stylesheet" href="${hostedBase + stylesheet()}">${isChart(current) ? `\n  <script defer src="${hostedBase}tags/chart.js"></script>` : ''}
   <style>
 ${customStyles()}
   </style>

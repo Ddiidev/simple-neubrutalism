@@ -439,11 +439,11 @@
 /* tags/chart.css */
 :where([nbtl]) [chart=bars] > li,
 :where([nbtl]) [chart=columns] > li,
-:where([nbtl]) [chart=donut] {
+:where([nbtl]) [chart=donut]:where(:not(nb-chart)) {
   --ratio: clamp(0, var(--value, 0) / max(.000001, var(--max, 100)), 1);
 }
-:where([nbtl]) [chart=bars],
-:where([nbtl]) [chart=columns] {
+:where([nbtl]) [chart=bars]:where(:not(nb-chart)),
+:where([nbtl]) [chart=columns]:where(:not(nb-chart)) {
   display: grid;
   gap: var(--nb-spacing-md);
   list-style: none;
@@ -457,9 +457,9 @@
   content: "";
   background: var(--chart-color, var(--primary-color));
   border-radius: var(--nb-radius);
-  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-shadow-sm);
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, var(--nb-shadow-sm));
 }
-:where([nbtl]) [chart=bars] {
+:where([nbtl]) [chart=bars]:where(:not(nb-chart)) {
   grid-template-columns: fit-content(32%) minmax(0, 1fr) max-content;
 }
 :where([nbtl]) [chart=bars] > li {
@@ -473,7 +473,7 @@
   width: calc(100% * var(--ratio));
   height: 1.65rem;
 }
-:where([nbtl]) [chart=columns] {
+:where([nbtl]) [chart=columns]:where(:not(nb-chart)) {
   --plot-height: var(--chart-height, 7rem);
   grid-auto-flow: column;
   grid-auto-columns: minmax(2.5rem, 1fr);
@@ -501,7 +501,7 @@
   position: relative;
   bottom: calc(var(--plot-height) * var(--ratio) + .35rem);
 }
-:where([nbtl]) [chart=donut] {
+:where([nbtl]) [chart=donut]:where(:not(nb-chart)) {
   display: grid;
   place-items: center;
   width: min(100%, var(--chart-size, 9rem));
@@ -510,7 +510,7 @@
   border: var(--nb-border-width) solid var(--border-color);
   border-radius: 50%;
   background: conic-gradient(var(--chart-color, var(--primary-color)) calc(100% * var(--ratio)), var(--none-color) 0);
-  box-shadow: var(--nb-shadow-md);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-md));
 }
 :where([nbtl]) [chart=donut] > strong {
   display: grid;
@@ -523,21 +523,120 @@
   color: var(--font-color);
   font-size: 1.3rem;
 }
-:where([nbtl]) nb-chart[chart=area] {
+:where([nbtl]) nb-chart {
   display: block;
   container-type: inline-size;
   color: var(--font-color);
   font-size: .9rem;
-  padding: .25rem;
 }
-:where([nbtl]) nb-chart[chart=area] > data {
+:where([nbtl]) nb-chart > data {
   display: block;
 }
-:where([nbtl]) nb-chart[chart=area] > data::before {
+:where([nbtl]) nb-chart > data::before {
   content: attr(label) " ";
 }
-:where([nbtl]) nb-chart[chart=area] > data::after {
+:where([nbtl]) nb-chart > data::after {
   content: " " attr(value);
+}
+:where([nbtl]) nb-chart:has(> .nb-chart-view) > :is(data, mark[from][to], span[x]) {
+  display: none;
+}
+:where([nbtl]) nb-chart[shadow] {
+  box-shadow: none !important;
+}
+:where([nbtl]) nb-chart[shadow=none] {
+  --nb-chart-shadow: 0 0 transparent;
+}
+:where([nbtl]) nb-chart[shadow=sm] {
+  --nb-chart-shadow: var(--nb-shadow-sm);
+}
+:where([nbtl]) nb-chart[shadow=md] {
+  --nb-chart-shadow: var(--nb-shadow-md);
+}
+:where([nbtl]) nb-chart[shadow=lg] {
+  --nb-chart-shadow: var(--nb-shadow-lg);
+}
+:where([nbtl]) nb-chart[radius=none] {
+  --nb-radius: 0;
+  --point-radius: 0;
+}
+:where([nbtl]) nb-chart[radius=full] {
+  --nb-radius: 9999px;
+}
+:where([nbtl]) nb-chart .nb-donut {
+  display: grid;
+  justify-items: center;
+  gap: var(--nb-spacing-md);
+  padding: var(--nb-spacing-sm);
+}
+:where([nbtl]) nb-chart .nb-donut:has(.nb-legend) {
+  grid-template-columns: min(45%, var(--chart-size, 9rem)) minmax(0, max-content);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 6cqi, 2.5rem);
+}
+:where([nbtl]) nb-chart .nb-donut > [chart=donut] {
+  position: relative;
+}
+:where([nbtl]) nb-chart .nb-donut strong {
+  position: relative;
+}
+:where([nbtl]) nb-chart .nb-donut > [chart=donut] > strong {
+  align-content: center;
+  font-size: clamp(1rem, 5cqi, 1.3rem);
+}
+:where([nbtl]) nb-chart .nb-donut small {
+  font-size: .65em;
+  font-weight: normal;
+}
+:where([nbtl]) nb-chart .nb-divider {
+  position: absolute;
+  top: 0;
+  width: var(--nb-border-width);
+  height: 50%;
+  transform-origin: 50% 100%;
+  background: var(--border-color);
+  border-radius: 0;
+}
+:where([nbtl]) nb-chart .nb-divider:only-of-type {
+  display: none;
+}
+:where([nbtl]) nb-chart .nb-legend {
+  display: grid;
+  gap: var(--nb-spacing-sm);
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+:where([nbtl]) nb-chart .nb-legend > li {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nb-spacing-sm);
+  overflow-wrap: anywhere;
+}
+:where([nbtl]) nb-chart .nb-legend > li::before {
+  content: "";
+  aspect-ratio: 1;
+  background: var(--segment-color);
+  border: min(var(--nb-border-width), 2px) solid var(--border-color);
+  border-radius: min(var(--nb-radius), 4px);
+}
+:where([nbtl]) nb-chart .nb-legend strong {
+  padding-left: .6em;
+}
+@container (max-width: 380px) {
+  :where([nbtl]) nb-chart .nb-donut {
+    font-size: .8rem;
+    padding-inline: .25rem;
+  }
+  :where([nbtl]) nb-chart .nb-legend strong {
+    padding-left: 0;
+  }
+}
+:where([nbtl]) nb-chart[chart=area] {
+  padding: .25rem;
 }
 :where([nbtl]) nb-chart .nb-plot {
   position: relative;
@@ -554,12 +653,12 @@
   stroke: var(--border-color);
   stroke-width: var(--nb-border-width);
   stroke-linejoin: round;
-  filter: drop-shadow(var(--nb-shadow-sm));
+  filter: drop-shadow(var(--nb-chart-shadow, var(--nb-shadow-sm)));
 }
 :where([nbtl]) nb-chart .nb-plot > svg path {
   vector-effect: non-scaling-stroke;
 }
-:where([nbtl]) nb-chart .nb-plot > data {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample {
   position: absolute;
   top: 0;
   height: 100%;
@@ -590,24 +689,24 @@
   color: var(--on-primary-color);
   background: var(--point-color, white);
   border: var(--nb-border-width) solid var(--border-color);
-  border-radius: 9999px;
-  box-shadow: var(--nb-shadow-sm);
+  border-radius: var(--point-radius, 9999px);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-sm));
 }
-:where([nbtl]) nb-chart .nb-plot > data:is(:hover, :focus) {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:is(:hover, :focus) {
   z-index: 1;
 }
-:where([nbtl]) nb-chart .nb-plot > data:focus-visible {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:focus-visible {
   outline: none;
 }
-:where([nbtl]) nb-chart .nb-plot > data:focus-visible .nb-reading {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:focus-visible .nb-reading {
   outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
-:where([nbtl]) nb-chart .nb-plot > data:is(:hover, :focus) .nb-reading {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:is(:hover, :focus) .nb-reading {
   background: var(--secondary-color);
-  box-shadow: var(--nb-shadow-md);
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-md));
 }
-:where([nbtl]) nb-chart .nb-plot > data:is(:hover, :focus) .nb-tick {
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:is(:hover, :focus) .nb-tick {
   font-weight: bold;
 }
 :where([nbtl]) nb-chart .nb-plot.nb-has-header {
@@ -619,11 +718,11 @@
   justify-items: center;
   gap: .35em;
 }
-:where([nbtl]) nb-chart data[note] .nb-reading {
+:where([nbtl]) nb-chart .nb-sample[note] .nb-reading {
   border-radius: var(--nb-radius);
   transform: translate(-50%, -100%);
 }
-:where([nbtl]) nb-chart data[note][below] .nb-reading {
+:where([nbtl]) nb-chart .nb-sample[note][below] .nb-reading {
   transform: translate(-50%, 0);
 }
 :where([nbtl]) nb-chart .nb-plot > mark,

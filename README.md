@@ -19,6 +19,8 @@ Escolha um exemplo, edite o HTML e ajuste a borda e o raio. **Copiar HTML** gera
 | [Controles](https://ddiidev.github.io/simple-neubrutalism/playground/#controls) | Volume, interruptor e barra de progresso |
 | [Avisos](https://ddiidev.github.io/simple-neubrutalism/playground/#status) | Badges, tooltip por foco ou mouse e toast com Popover |
 | [Cards e grid](https://ddiidev.github.io/simple-neubrutalism/playground/#layout) | Colunas responsivas, espaçamento e variantes de cartão |
+| [Gráficos](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) | Colunas, barras horizontais e rosca |
+| [Modificadores](https://ddiidev.github.io/simple-neubrutalism/playground/#utilities) | Borda, raio e sombra combinados |
 | [CSS isolado](https://ddiidev.github.io/simple-neubrutalism/playground/#scoped) | O mesmo botão dentro e fora de um contêiner `nbtl` |
 
 O [Tomatempo](https://ddiidev.github.io/simple-neubrutalism/tomatempo/) combina os componentes em um temporizador com tarefas, sons e histórico. As três tarefas iniciais são exemplos. O navegador guarda as alterações localmente.
@@ -42,6 +44,40 @@ Inclua a folha no `head` para estilizar a página inteira.
 <button full-width>Continuar</button>
 <div nbtl-border>Conteúdo com borda e sombra</div>
 ```
+
+### Modificadores e grupos
+
+Combine `border` (`none`, `dotted`, `dashed`), `radius` (`none`, `full`) e `shadow` (`none`, `sm`, `md`, `lg`). Omita o atributo para preservar o padrão do componente. Para medidas específicas, use as variáveis do tema.
+
+```html
+<button border="dashed" radius="full" shadow="sm">Adicionar</button>
+<button border="none" shadow="none">Cancelar</button>
+
+<div role="group" shadow="md" aria-label="Nome de usuário">
+  <input type="text" aria-label="Nome" placeholder="Seu nome">
+  <button>Salvar</button>
+</div>
+```
+
+O grupo desenha uma única sombra externa. Aplique `shadow` ao contêiner. Os modificadores antigos continuam disponíveis, inclusive `.rounded-full`. O atributo legado `no-border` remove a borda e a sombra. Já `border="none"` preserva a sombra.
+
+### Gráficos em CSS
+
+Use [colunas](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) ou [barras](https://ddiidev.github.io/simple-neubrutalism/playground/#bars) para comparar valores e uma [rosca](https://ddiidev.github.io/simple-neubrutalism/playground/#donut) para indicar uma fração do total.
+
+```html
+<ul chart="columns" style="--max: 10" aria-label="Sessões por dia">
+  <li style="--value: 4">Seg <strong>4</strong></li>
+  <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
+</ul>
+
+<figure class="text-center">
+  <div chart="donut" style="--value: 75"><strong>75%</strong></div>
+  <figcaption>Meta semanal</figcaption>
+</figure>
+```
+
+Troque `columns` por `bars` para exibir a mesma lista na horizontal. Defina `--value` como número e `--max` como um total positivo (padrão 100). Mantenha o texto de `strong` sincronizado com o valor para que os dados sejam legíveis mesmo sem CSS. Ajuste a altura das colunas com `--chart-height` e o diâmetro da rosca com `--chart-size`.
 
 ### Estilos isolados (scoped)
 

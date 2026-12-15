@@ -41,6 +41,40 @@ test('regular bundle includes the public component styles', () => {
   }
 });
 
+test('charts, independent modifiers and legacy utilities ship in every CSS bundle', () => {
+  for (const suffix of ['', '.min', '.scoped', '.scoped.min']) {
+    const file = `neubrutalism${suffix}.css`;
+    const css = normalized(file);
+    for (const marker of [
+      '[chart=bars]', '[chart=columns]', '[chart=donut]', '--value', '--max',
+      '[border=none]', '[border=dotted]', '[border=dashed]', '[radius=none]', '[radius=full]',
+      '[shadow=none]', '[shadow=sm]', '[shadow=md]', '[shadow=lg]',
+      '.rounded-full', '[no-rounded]', '[no-border]', '[dots]', '[dashed]'
+    ]) {
+      assert.ok(css.includes(marker), `${marker} is missing from ${file}`);
+    }
+  }
+});
+
+test('joined controls share a single shadow without raising individual controls', () => {
+  for (const file of ['neubrutalism.css', 'neubrutalism.scoped.css']) {
+    const styles = new Map();
+    parse(file).walkRules(rule => {
+      for (const selector of rule.selectors) {
+        const key = selector.replaceAll('"', '').replace(/^:where\(\[nbtl\]\) /, '');
+        if (!key.startsWith('[role=group]')) continue;
+        rule.walkDecls(decl => {
+          styles.set(`${key}:${decl.prop}`, decl.value);
+          assert.notEqual(decl.prop, 'z-index', `${selector} changes stacking order`);
+        });
+      }
+    });
+    assert.equal(styles.get('[role=group]:box-shadow'), 'var(--nb-shadow-lg)');
+    assert.equal(styles.get('[role=group] > *:box-shadow'), 'none');
+    assert.equal(styles.get('[role=group] > *:transform'), 'none');
+  }
+});
+
 test('scoped CSS bundles exist and expose their public exports', () => {
   for (const file of ['neubrutalism.scoped.css', 'neubrutalism.scoped.min.css']) {
     assert.ok(existsSync(resolve(dist, file)), `${file} is missing`);

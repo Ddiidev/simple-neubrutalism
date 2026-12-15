@@ -1,0 +1,100 @@
+/* Numeric scale shared by bars, columns and single-value doughnuts. */
+[chart="bars"] > li,
+[chart="columns"] > li,
+[chart="donut"] {
+  --ratio: clamp(0, var(--value, 0) / max(.000001, var(--max, 100)), 1);
+}
+
+[chart="bars"],
+[chart="columns"] {
+  display: grid;
+  gap: var(--nb-spacing-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+[chart="bars"] > li::before,
+[chart="columns"] > li::before {
+  content: "";
+  background: var(--chart-color, var(--primary-color));
+  border-radius: var(--nb-radius);
+  /* Inset borders keep a zero value at zero pixels. */
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-shadow-sm);
+}
+
+[chart="bars"] {
+  grid-template-columns: fit-content(32%) minmax(0, 1fr) max-content;
+}
+
+[chart="bars"] > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+[chart="bars"] > li::before {
+  grid-area: 1 / 2;
+  width: calc(100% * var(--ratio));
+  height: 1.65rem;
+}
+
+[chart="columns"] {
+  --plot-height: var(--chart-height, 7rem);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(2.5rem, 1fr);
+  grid-template-rows: calc(var(--plot-height) + 2em) auto;
+  overflow-x: auto;
+  gap: var(--nb-spacing-sm);
+  text-align: center;
+}
+
+[chart="columns"] > li {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  justify-items: center;
+}
+
+[chart="columns"] > li::before,
+[chart="columns"] > li > strong {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+
+[chart="columns"] > li::before {
+  height: calc(var(--plot-height) * var(--ratio));
+  width: min(80%, 4rem);
+}
+
+[chart="columns"] > li > strong {
+  position: relative;
+  bottom: calc(var(--plot-height) * var(--ratio) + .35rem);
+}
+
+[chart="donut"] {
+  display: grid;
+  place-items: center;
+  width: min(100%, var(--chart-size, 9rem));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: var(--nb-border-width) solid var(--border-color);
+  border-radius: 50%;
+  background: conic-gradient(var(--chart-color, var(--primary-color)) calc(100% * var(--ratio)), var(--none-color) 0);
+  box-shadow: var(--nb-shadow-md);
+}
+
+[chart="donut"] > strong {
+  display: grid;
+  place-items: center;
+  width: 65%;
+  aspect-ratio: 1;
+  border: var(--nb-border-width) solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  color: var(--font-color);
+  font-size: 1.3rem;
+}

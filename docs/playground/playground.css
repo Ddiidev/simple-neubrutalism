@@ -100,6 +100,15 @@ aside h2 { margin-bottom: 8px; }
 .tokens output { font: bold .9rem Consolas, monospace; }
 .bar { background: var(--purple); color: var(--ink); border-radius: 6px 6px 0 0; padding: 11px 18px; }
 .result .bar { border-bottom: 3px solid var(--border-color); }
+#chart-types:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 4px;
+}
+#chart-types a { padding: 6px 10px; font-size: .9rem; }
+#chart-types [aria-current] { background: var(--primary-color); color: var(--ink); }
 .bar svg { width: 16px; }
 #reset { background: #fffdf5; }
 #preview { display: block; width: 100%; border: 0; height: 246px; border-radius: 0; background: var(--paper); }
@@ -150,7 +159,7 @@ aside h2 { margin-bottom: 8px; }
   #theme { margin-left: auto; }
   #preview { height: 300px; }
 }
-@media (max-width: 400px) {
+@media (max-width: 430px) {
   .examples { grid-template-columns: 1fr 1fr; }
   .bar button svg { display: none; }
 }

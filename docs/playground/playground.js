@@ -1,3 +1,13 @@
+function sessionChart(type) {
+  return `<ul chart="${type}" aria-label="Sessões de foco por dia" style="--max: 10">
+  <li style="--value: 4">Seg <strong>4</strong></li>
+  <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
+  <li style="--value: 5">Qua <strong>5</strong></li>
+  <li style="--value: 9; --chart-color: #76d9a6">Qui <strong>9</strong></li>
+  <li style="--value: 6">Sex <strong>6</strong></li>
+</ul>`;
+}
+
 const examples = {
   buttons: {
     title: 'Botões',
@@ -14,9 +24,9 @@ const examples = {
   },
   form: {
     title: 'Formulário',
-    hint: 'Clique no campo para digitar e use a caixa de seleção para experimentar os dois estados.',
+    hint: 'Passe o mouse e pressione Tab. O grupo tem uma única sombra. Experimente shadow="none" na div.',
     html: `<label no-border for="name">Nome de usuário</label>
-<div role="group">
+<div role="group" aria-label="Nome de usuário">
   <input type="text" id="name" placeholder="Seu nome">
   <button type="button">Salvar</button>
 </div>
@@ -64,6 +74,35 @@ const examples = {
     <strong>Secundário</strong>
     <p>Experimente card="flat" para remover a sombra.</p>
   </article>
+</div>`
+  },
+  charts: {
+    title: 'Gráficos',
+    hint: 'Sessões de foco por dia. Altere --value e o número em strong juntos. O limite da escala é --max.',
+    html: sessionChart('columns')
+  },
+  bars: {
+    title: 'Gráficos',
+    hint: 'As barras usam a mesma escala das colunas. Experimente mudar --max de 10 para 20.',
+    html: sessionChart('bars')
+  },
+  donut: {
+    title: 'Gráficos',
+    hint: 'A rosca representa uma parte do total. Altere --value e o texto central para testar outra porcentagem.',
+    html: `<figure class="text-center">
+  <div chart="donut" style="--value: 75; --chart-color: #76d9a6">
+    <strong>75%</strong>
+  </div>
+  <figcaption class="margin-top">Meta semanal</figcaption>
+</figure>`
+  },
+  utilities: {
+    title: 'Modificadores',
+    hint: 'Combine border, radius e shadow. Para testar o raio do tema, remova o atributo radius de um botão.',
+    html: `<div class="flex align-center" gap="md" style="flex-wrap:wrap">
+  <button border="dashed" radius="full" shadow="sm">Adicionar</button>
+  <button border="dotted" radius="none" shadow="lg">Editar</button>
+  <button border="none" shadow="none">Cancelar</button>
 </div>`
   },
   scoped: {
@@ -139,8 +178,15 @@ function chooseExample() {
   $('#example-title').textContent = example.title;
   $('#hint').textContent = example.hint;
   document.title = example.title + ' · Playground · Simple Neubrutalism';
+  const types = $('#chart-types');
+  const selected = types.querySelector('a[href="#' + current + '"]');
+  types.hidden = !selected;
+  types.querySelectorAll('a').forEach(link => {
+    if (link === selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   document.querySelectorAll('[data-example]').forEach(link => {
-    if (link.dataset.example === current) link.setAttribute('aria-current', 'page');
+    if (link.dataset.example === (selected ? 'charts' : current)) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   render();

@@ -17,6 +17,7 @@ const docsSearchAliases = {
   examples: ['demo', 'live preview', 'playground', 'tomatempo'],
   scoped: ['scoped', 'isolated', 'nbtl', 'local', 'isolation'],
   controls: ['switch', 'range', 'slider', 'progress', 'toast', 'tooltip', 'feedback'],
+  charts: ['chart', 'bars', 'columns', 'donut', 'graphs', 'gráficos'],
   'getting-started': ['install', 'installation', 'setup', 'import', 'loader', 'head', 'css', 'javascript'],
   button: ['buttons', 'action', 'cta', 'click'],
   input: ['field', 'form', 'text', 'password', 'number'],
@@ -35,7 +36,7 @@ const docsSearchAliases = {
   select: ['combobox', 'options', 'picker'],
   modal: ['dialog', 'overlay', 'popup'],
   tabs: ['tabbed', 'switcher', 'panels'],
-  utilities: ['helpers', 'modifiers', 'rounded', 'dashed', 'dotted'],
+  utilities: ['helpers', 'modifiers', 'rounded', 'dashed', 'dotted', 'border', 'radius', 'shadow', 'group'],
   essentials: ['container', 'spacing', 'typography', 'flex']
 };
 
@@ -560,6 +561,19 @@ function highlightAllCode() {
 document.addEventListener('DOMContentLoaded', highlightAllCode);
 
 /* ===== PLAYGROUND CONFIGS ===== */
+const modifiers = [
+  { name: 'border', label: 'Border', values: ['none', 'dotted', 'dashed'] },
+  { name: 'radius', label: 'Radius', values: ['none', 'full'] },
+  { name: 'shadow', label: 'Shadow', values: ['none', 'sm', 'md', 'lg'] }
+].map(({ name, label, values }) => ({
+  name, label, type: 'select',
+  options: [{ value: '', label: 'Default' }, ...values.map(value => ({ value, label: value }))]
+}));
+
+function modifierAttributes(values) {
+  return modifiers.map(({ name }) => values[name] ? ` ${name}="${values[name]}"` : '').join('');
+}
+
 const playgroundConfigs = {
   button: {
     controls: [
@@ -569,17 +583,12 @@ const playgroundConfigs = {
         { value: 'nbtl-button', label: '.nbtl-button' },
         { value: 'clear-button', label: '.clear-button' },
       ]},
-      { name: 'noBorder', type: 'checkbox', label: 'No border' },
-      { name: 'dots', type: 'checkbox', label: 'Dotted' },
-      { name: 'dashed', type: 'checkbox', label: 'Dashed' },
-      { name: 'roundedFull', type: 'checkbox', label: 'Rounded full' },
+      ...modifiers
     ],
     render(v) {
       const text = v.text || 'Click me';
-      const cls = [v.variant, v.roundedFull ? 'rounded-full' : ''].filter(Boolean);
-      const attrs = [v.noBorder ? 'no-border' : '', v.dots ? 'dots' : '', v.dashed ? 'dashed' : ''].filter(Boolean);
-      const clsStr = cls.length ? ` class="${cls.join(' ')}"` : '';
-      const attrStr = attrs.length ? ' ' + attrs.join(' ') : '';
+      const clsStr = v.variant ? ` class="${v.variant}"` : '';
+      const attrStr = modifierAttributes(v);
       if (v.variant === 'nbtl-button') {
         const code = `<div${clsStr}${attrStr}>${text}</div>`;
         return { html: code, code };
@@ -598,12 +607,10 @@ const playgroundConfigs = {
         { value: 'badge badge-success', label: 'Success' },
         { value: 'badge badge-error', label: 'Error' },
       ]},
-      { name: 'roundedFull', type: 'checkbox', label: 'Rounded full' },
+      ...modifiers
     ],
     render(v) {
-      let cls = v.variant || 'badge';
-      if (v.roundedFull) cls += ' rounded-full';
-      const code = `<span class="${cls}">${v.text || 'Badge'}</span>`;
+      const code = `<span class="${v.variant || 'badge'}"${modifierAttributes(v)}>${v.text || 'Badge'}</span>`;
       return { html: code, code };
     }
   },
@@ -617,12 +624,10 @@ const playgroundConfigs = {
         { value: 'file', label: 'File' },
       ]},
       { name: 'placeholder', type: 'text', label: 'Placeholder', default: 'Type here...' },
-      { name: 'dots', type: 'checkbox', label: 'Dotted' },
-      { name: 'dashed', type: 'checkbox', label: 'Dashed' },
+      ...modifiers
     ],
     render(v) {
-      const attrs = [v.dots ? 'dots' : '', v.dashed ? 'dashed' : ''].filter(Boolean);
-      const attrStr = attrs.length ? ' ' + attrs.join(' ') : '';
+      const attrStr = modifierAttributes(v);
       const ph = v.placeholder ? ` placeholder="${v.placeholder}"` : '';
       const code = `<input type="${v.inputType || 'text'}"${ph}${attrStr}>`;
       return { html: code, code };
@@ -660,11 +665,10 @@ const playgroundConfigs = {
   textarea: {
     controls: [
       { name: 'noResize', type: 'checkbox', label: 'No resize' },
-      { name: 'dashed', type: 'checkbox', label: 'Dashed' },
+      ...modifiers
     ],
     render(v) {
-      const attrs = [v.noResize ? 'no-resize' : '', v.dashed ? 'dashed' : ''].filter(Boolean);
-      const attrStr = attrs.length ? ' ' + attrs.join(' ') : '';
+      const attrStr = (v.noResize ? ' no-resize' : '') + modifierAttributes(v);
       const code = `<textarea rows="4"${attrStr} placeholder="Type..."></textarea>`;
       return { html: code, code };
     }
@@ -673,13 +677,10 @@ const playgroundConfigs = {
   labelcomp: {
     controls: [
       { name: 'text', type: 'text', label: 'Text', default: 'Label' },
-      { name: 'dots', type: 'checkbox', label: 'Dotted' },
-      { name: 'dashed', type: 'checkbox', label: 'Dashed' },
-      { name: 'noBorder', type: 'checkbox', label: 'No border' },
+      ...modifiers
     ],
     render(v) {
-      const attrs = [v.dots ? 'dots' : '', v.dashed ? 'dashed' : '', v.noBorder ? 'no-border' : ''].filter(Boolean);
-      const attrStr = attrs.length ? ' ' + attrs.join(' ') : '';
+      const attrStr = modifierAttributes(v);
       const code = `<label${attrStr}>${v.text || 'Label'}</label>`;
       return { html: code, code };
     }
@@ -780,13 +781,9 @@ const playgroundConfigs = {
   },
 
   image: {
-    controls: [
-      { name: 'noBorder', type: 'checkbox', label: 'No border' },
-      { name: 'roundedFull', type: 'checkbox', label: 'Rounded full' },
-    ],
+    controls: modifiers,
     render(v) {
-      const attrs = ['nbtl', v.noBorder ? 'no-border' : '', v.roundedFull ? 'class="rounded-full"' : ''].filter(Boolean);
-      const code = `<img ${attrs.join(' ')} src="./assets/logo.png" width="150" alt="Example">`;
+      const code = `<img nbtl${modifierAttributes(v)} src="./assets/logo.png" width="150" alt="Example">`;
       return { html: code, code };
     }
   },

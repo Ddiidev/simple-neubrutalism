@@ -58,6 +58,7 @@
   <a href="#link" class="nav-item"><i data-lucide="link"></i> Link</a>
   <a href="#image" class="nav-item"><i data-lucide="image"></i> Image</a>
   <a href="#table" class="nav-item"><i data-lucide="table"></i> Table</a>
+  <a href="#charts" class="nav-item"><i data-lucide="chart-column"></i> Charts</a>
   <a href="#loading" class="nav-item"><i data-lucide="loader"></i> Loading</a>
 
   <div class="nav-group">Layout</div>
@@ -99,6 +100,8 @@
       <a href="./playground/index.html#controls">Controls</a>
       <a href="./playground/index.html#status">Feedback</a>
       <a href="./playground/index.html#layout">Cards &amp; grid</a>
+      <a href="./playground/index.html#charts">Charts</a>
+      <a href="./playground/index.html#utilities">Modifiers</a>
       <a href="./playground/index.html#scoped">Scoped CSS</a>
     </div>
   </section>
@@ -204,8 +207,8 @@
         <button size="small">Small</button>
         <button icon-only aria-label="Add">+</button>
         <button class="clear-button">Clear</button>
-        <button dashed>Dashed</button>
-        <button class="rounded-full">Rounded</button>
+        <button border="dashed">Dashed</button>
+        <button radius="full">Rounded</button>
         <button full-width>Full width</button>
       </div>
     </div>
@@ -227,10 +230,10 @@
 &lt;button class="clear-button"&gt;Clear Button&lt;/button&gt;
 
 &lt;!-- Modifiers --&gt;
-&lt;button class="rounded-full"&gt;Rounded&lt;/button&gt;
-&lt;button dashed&gt;Dashed&lt;/button&gt;
-&lt;button dots&gt;Dotted&lt;/button&gt;
-&lt;button no-border&gt;No Border&lt;/button&gt;</code></pre>
+&lt;button radius="full"&gt;Rounded&lt;/button&gt;
+&lt;button border="dashed"&gt;Dashed&lt;/button&gt;
+&lt;button border="dotted"&gt;Dotted&lt;/button&gt;
+&lt;button border="none" shadow="none"&gt;Flat&lt;/button&gt;</code></pre>
         </div>
       </div>
       <div id="btn-js" class="tab-panel">
@@ -388,16 +391,16 @@ btn.addEventListener('click', () => {
       <div class="preview-header"><i data-lucide="eye"></i> Preview</div>
       <div class="preview-content">
         <label>Default</label>
-        <label dots>Dotted</label>
-        <label dashed>Dashed</label>
+        <label border="dotted">Dotted</label>
+        <label border="dashed">Dashed</label>
       </div>
     </div>
 
     <div class="code-box">
       <div class="code-header"><span>HTML</span><button class="copy-btn"><i data-lucide="clipboard"></i> Copy</button></div>
       <pre><code class="lang-html">&lt;label&gt;Default Label&lt;/label&gt;
-&lt;label dots&gt;Dotted Label&lt;/label&gt;
-&lt;label dashed&gt;Dashed Label&lt;/label&gt;</code></pre>
+&lt;label border="dotted"&gt;Dotted Label&lt;/label&gt;
+&lt;label border="dashed"&gt;Dashed Label&lt;/label&gt;</code></pre>
     </div>
 
     <article window data-playground="labelcomp">
@@ -481,7 +484,7 @@ btn.addEventListener('click', () => {
       <pre><code class="lang-html">&lt;img nbtl src="image.jpg" alt="Description"&gt;
 
 &lt;!-- Rounded --&gt;
-&lt;img nbtl class="rounded-full" src="avatar.jpg"&gt;</code></pre>
+&lt;img nbtl radius="full" src="avatar.jpg"&gt;</code></pre>
     </div>
 
     <article window data-playground="image">
@@ -529,6 +532,38 @@ btn.addEventListener('click', () => {
       <div class="pg-result stack"></div>
       <footer class="pg-code"><pre><code class="lang-html"></code></pre></footer>
     </article>
+  </section>
+
+  <!-- ========== CHARTS ========== -->
+  <section id="charts" class="docs-section">
+    <h2><i data-lucide="chart-column"></i> Charts</h2>
+    <p class="desc">Use <a href="./playground/index.html#charts">columns</a> or <a href="./playground/index.html#bars">horizontal bars</a> to compare values. A <a href="./playground/index.html#donut">donut</a> shows one part of a whole. All three work with CSS alone.</p>
+    <div class="preview-box">
+      <div class="preview-header">Focus sessions · sample data</div>
+      <div class="preview-content stack">
+        <ul chart="columns" aria-label="Focus sessions by day" style="--max: 10">
+          <li style="--value: 4">Mon <strong>4</strong></li>
+          <li style="--value: 7; --chart-color: #bca4ff">Tue <strong>7</strong></li>
+          <li style="--value: 5">Wed <strong>5</strong></li>
+          <li style="--value: 9; --chart-color: #76d9a6">Thu <strong>9</strong></li>
+          <li style="--value: 6">Fri <strong>6</strong></li>
+        </ul>
+      </div>
+    </div>
+    <p class="desc">Set a positive <code>--max</code> (default 100). Use a number for <code>--value</code> and keep the visible value in <code>strong</code> in sync. Customize the fill with <code>--chart-color</code>, the column height with <code>--chart-height</code> and the donut diameter with <code>--chart-size</code>.</p>
+    <div class="code-box">
+      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;!-- Change bars to columns for a vertical chart. --&gt;
+&lt;ul chart="bars" aria-label="Focus sessions by day" style="--max: 10"&gt;
+  &lt;li style="--value: 4"&gt;Mon &lt;strong&gt;4&lt;/strong&gt;&lt;/li&gt;
+  &lt;li style="--value: 7; --chart-color: #bca4ff"&gt;Tue &lt;strong&gt;7&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;figure class="text-center"&gt;
+  &lt;div chart="donut" style="--value: 75"&gt;&lt;strong&gt;75%&lt;/strong&gt;&lt;/div&gt;
+  &lt;figcaption&gt;Weekly goal&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </div>
   </section>
 
   <!-- ========== LOADING ========== -->
@@ -895,22 +930,21 @@ modal.close();  // close
   <!-- ========== UTILITIES ========== -->
   <section id="utilities" class="docs-section">
     <h2><i data-lucide="wrench"></i> Utilities</h2>
-    <p class="desc">Attribute modifiers for borders, shapes, and grouping.</p>
+    <p class="desc">Combine border, radius and shadow on the same element. Omit a modifier to inherit the component's defaults. <a href="./playground/index.html#utilities">Try combinations →</a></p>
 
     <div class="preview-box">
       <div class="preview-header"><i data-lucide="eye"></i> Preview</div>
       <div class="preview-content stack" style="gap:16px;">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <button>Default</button>
-          <button no-border>no-border</button>
-          <button dots>dots</button>
-          <button dashed>dashed</button>
-          <button class="rounded-full">rounded-full</button>
+          <button border="dashed" radius="full" shadow="sm">Add</button>
+          <button border="dotted" radius="none" shadow="lg">Edit</button>
+          <button border="none" shadow="none">Cancel</button>
         </div>
         <div>
           <strong style="font-size:13px;display:block;margin-bottom:8px;">Input Group (role="group")</strong>
-          <div role="group">
-            <input type="text" placeholder="Search...">
+          <div role="group" aria-label="Search">
+            <input type="text" aria-label="Search terms" placeholder="Search...">
             <button>Go</button>
           </div>
         </div>
@@ -924,24 +958,24 @@ modal.close();  // close
 
     <div class="code-box">
       <div class="code-header"><span>HTML</span><button class="copy-btn"><i data-lucide="clipboard"></i> Copy</button></div>
-      <pre><code class="lang-html">&lt;!-- Border modifiers --&gt;
-&lt;button no-border&gt;No Border&lt;/button&gt;
-&lt;button dots&gt;Dotted&lt;/button&gt;
-&lt;button dashed&gt;Dashed&lt;/button&gt;
-
-&lt;!-- Shape --&gt;
-&lt;button class="rounded-full"&gt;Round&lt;/button&gt;
-&lt;div no-rounded&gt;No radius&lt;/div&gt;
+      <pre><code class="lang-html">&lt;!-- border: none, dotted, dashed --&gt;
+&lt;!-- radius: none, full --&gt;
+&lt;!-- shadow: none, sm, md, lg --&gt;
+&lt;button border="dashed" radius="full" shadow="sm"&gt;Add&lt;/button&gt;
+&lt;button border="dotted" radius="none" shadow="lg"&gt;Edit&lt;/button&gt;
+&lt;button border="none" shadow="none"&gt;Cancel&lt;/button&gt;
 
 &lt;!-- Input group --&gt;
-&lt;div role="group"&gt;
-  &lt;input type="text" placeholder="..."&gt;
+&lt;div role="group" aria-label="Search"&gt;
+  &lt;input type="text" aria-label="Search terms" placeholder="Search..."&gt;
   &lt;button&gt;Go&lt;/button&gt;
 &lt;/div&gt;
 
 &lt;!-- Vertical rule --&gt;
 &lt;div class="vr"&gt;&lt;/div&gt;</code></pre>
     </div>
+    <p class="desc">A group has one outer shadow. Set <code>shadow</code> on the group to change it. <a href="./playground/index.html#form">Try the grouped form →</a></p>
+    <p class="desc">Legacy <code>dots</code>, <code>dashed</code>, <code>no-rounded</code>, <code>rounded-square</code> and <code>.rounded-full</code> still work. Legacy <code>no-border</code> removes both the border and shadow. Use <code>border="none"</code> to keep the shadow.</p>
   </section>
 
   <!-- ========== ESSENTIALS ========== -->

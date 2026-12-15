@@ -107,16 +107,8 @@ button {
   min-width: 0;
 }
 
-.modes[role="group"] {
-  width: max-content;
-  max-width: 100%;
-  box-shadow: 3px 3px 0 var(--border-color);
-}
-
 .modes[role="group"] button {
-  min-width: 0;
   padding: 12px clamp(14px, 1.8vw, 24px);
-  box-shadow: none;
 }
 
 .modes [aria-pressed="true"] { background: var(--ink); color: var(--paper); }

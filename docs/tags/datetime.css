@@ -227,10 +227,6 @@ nb-datetime[open] .nb-datetime-popover {
   display: none !important;
 }
 
-[role="group"] nb-datetime {
-  flex: 1 1 auto;
-}
-
 @media (max-width: 768px) {
   .nb-datetime-popover {
     width: min(100%, calc(100vw - 32px));

@@ -436,6 +436,94 @@
       var(--none-color) 10px 20px);
 }
 
+/* tags/chart.css */
+:where([nbtl]) [chart=bars] > li,
+:where([nbtl]) [chart=columns] > li,
+:where([nbtl]) [chart=donut] {
+  --ratio: clamp(0, var(--value, 0) / max(.000001, var(--max, 100)), 1);
+}
+:where([nbtl]) [chart=bars],
+:where([nbtl]) [chart=columns] {
+  display: grid;
+  gap: var(--nb-spacing-md);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+:where([nbtl]) [chart=bars] > li::before,
+:where([nbtl]) [chart=columns] > li::before {
+  content: "";
+  background: var(--chart-color, var(--primary-color));
+  border-radius: var(--nb-radius);
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-shadow-sm);
+}
+:where([nbtl]) [chart=bars] {
+  grid-template-columns: fit-content(32%) minmax(0, 1fr) max-content;
+}
+:where([nbtl]) [chart=bars] > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+:where([nbtl]) [chart=bars] > li::before {
+  grid-area: 1 / 2;
+  width: calc(100% * var(--ratio));
+  height: 1.65rem;
+}
+:where([nbtl]) [chart=columns] {
+  --plot-height: var(--chart-height, 7rem);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(2.5rem, 1fr);
+  grid-template-rows: calc(var(--plot-height) + 2em) auto;
+  overflow-x: auto;
+  gap: var(--nb-spacing-sm);
+  text-align: center;
+}
+:where([nbtl]) [chart=columns] > li {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  justify-items: center;
+}
+:where([nbtl]) [chart=columns] > li::before,
+:where([nbtl]) [chart=columns] > li > strong {
+  grid-area: 1 / 1;
+  align-self: end;
+}
+:where([nbtl]) [chart=columns] > li::before {
+  height: calc(var(--plot-height) * var(--ratio));
+  width: min(80%, 4rem);
+}
+:where([nbtl]) [chart=columns] > li > strong {
+  position: relative;
+  bottom: calc(var(--plot-height) * var(--ratio) + .35rem);
+}
+:where([nbtl]) [chart=donut] {
+  display: grid;
+  place-items: center;
+  width: min(100%, var(--chart-size, 9rem));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: var(--nb-border-width) solid var(--border-color);
+  border-radius: 50%;
+  background: conic-gradient(var(--chart-color, var(--primary-color)) calc(100% * var(--ratio)), var(--none-color) 0);
+  box-shadow: var(--nb-shadow-md);
+}
+:where([nbtl]) [chart=donut] > strong {
+  display: grid;
+  place-items: center;
+  width: 65%;
+  aspect-ratio: 1;
+  border: var(--nb-border-width) solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  color: var(--font-color);
+  font-size: 1.3rem;
+}
+
 /* tags/select.css */
 :where([nbtl]) nb-select {
   position: relative;
@@ -787,9 +875,6 @@
 }
 :where([nbtl]) .nb-datetime-hidden {
   display: none !important;
-}
-:where([nbtl]) [role=group] nb-datetime {
-  flex: 1 1 auto;
 }
 @media (max-width: 768px) {
   :where([nbtl]) .nb-datetime-popover {
@@ -1338,10 +1423,17 @@ img[nbtl] {
   transform: none !important;
   box-shadow: none !important;
 }
+:where([nbtl]) [border=none] {
+  border: none !important;
+}
 :where([nbtl]) [dots] {
   border-style: dotted !important;
 }
-:where([nbtl]) [dashed] {
+:where([nbtl]) [border=dotted] {
+  border: var(--nb-border-width) dotted var(--border-color) !important;
+}
+:where([nbtl]) [dashed],
+:where([nbtl]) [border=dashed] {
   border: var(--nb-border-width) dashed var(--border-color) !important;
 }
 :where([nbtl]) [rounded-square] {
@@ -1353,6 +1445,24 @@ img[nbtl] {
 :where([nbtl]) [no-rounded] {
   border-radius: 0;
 }
+:where([nbtl]) [radius=full] {
+  border-radius: 9999px !important;
+}
+:where([nbtl]) [radius=none] {
+  border-radius: 0 !important;
+}
+:where([nbtl]) [shadow=none] {
+  box-shadow: none !important;
+}
+:where([nbtl]) [shadow=sm] {
+  box-shadow: var(--nb-shadow-sm) !important;
+}
+:where([nbtl]) [shadow=md] {
+  box-shadow: var(--nb-shadow-md) !important;
+}
+:where([nbtl]) [shadow=lg] {
+  box-shadow: var(--nb-shadow-lg) !important;
+}
 :where([nbtl]) .vr {
   border-left: var(--nb-border-width) solid var(--border-color);
   height: 100%;
@@ -1360,23 +1470,39 @@ img[nbtl] {
 :where([nbtl]) [role=group] {
   display: flex;
   align-items: stretch;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   gap: 0;
-  background-color: transparent;
+  border-radius: var(--nb-radius);
+  box-shadow: var(--nb-shadow-lg);
+}
+:where([nbtl]) [role=group][radius=full] {
+  --nb-radius: 9999px;
+}
+:where([nbtl]) [role=group][radius=none] {
+  --nb-radius: 0;
+}
+:where([nbtl]) [role=group]:has(> :where(input:not([type=submit]), textarea, nb-select, nb-datetime)) {
+  width: 100%;
 }
 :where([nbtl]) [role=group] > * {
   position: relative;
-  z-index: 0;
   margin: 0;
   border-radius: 0 !important;
 }
+:where([nbtl]) [role=group] > *,
+:where([nbtl]) [role=group] > nb-datetime .nb-datetime-control > *,
+:where([nbtl]) [role=group] > nb-select .nb-select-button {
+  box-shadow: none !important;
+  transform: none !important;
+}
+:where([nbtl]) [role=group] > :focus-visible,
+:where([nbtl]) [role=group] > nb-datetime .nb-datetime-control > :focus-visible,
+:where([nbtl]) [role=group] > nb-select .nb-select-button:focus-visible {
+  outline-offset: calc(-3px - var(--nb-border-width));
+}
 :where([nbtl]) [role=group] > * + * {
   margin-left: calc(-1 * var(--nb-border-width));
-}
-:where([nbtl]) [role=group] > *:hover,
-:where([nbtl]) [role=group] > *:focus,
-:where([nbtl]) [role=group] > *:focus-within {
-  z-index: 1;
 }
 :where([nbtl]) [role=group] > :first-child {
   border-top-left-radius: var(--nb-radius) !important;
@@ -1386,10 +1512,8 @@ img[nbtl] {
   border-top-right-radius: var(--nb-radius) !important;
   border-bottom-right-radius: var(--nb-radius) !important;
 }
-:where([nbtl]) [role=group] input,
-:where([nbtl]) [role=group] textarea,
-:where([nbtl]) [role=group] nb-datetime {
-  flex: 1 1 auto;
+:where([nbtl]) [role=group] > :is(input:not([type=submit]), textarea, nb-select, nb-datetime) {
+  flex: 1 1 0;
   min-width: 0;
 }
 :where([nbtl]) :where([role=group]) > :is(button, .nbtl-button, input[type=submit]) {
@@ -1399,7 +1523,6 @@ img[nbtl] {
   align-items: center;
   justify-content: center;
   overflow-wrap: anywhere;
-  box-shadow: var(--nb-shadow-lg);
 }
 
 /* tags/essentials.css */

@@ -295,3 +295,103 @@ nb-chart .nb-plot:has(> mark):not(.nb-has-header) { margin-top: 4em; }
 @container (max-width: 380px) {
   nb-chart .nb-plot { font-size: .8rem; }
 }
+
+/* Only the foreground moves. The label and hit area stay in place. */
+[chart][animation="none"] {
+  --nb-chart-shift: none;
+  --nb-chart-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [chart] {
+    --nb-chart-shift: none;
+    --nb-chart-duration: 0s;
+  }
+}
+
+:is([chart="bars"], [chart="columns"]) > li::before,
+[chart="columns"] > li > strong,
+[chart="donut"]:not(nb-chart, :has(.nb-divider)),
+nb-chart .nb-reading,
+nb-chart .nb-legend > li::before,
+nb-chart .nb-slice path:last-child {
+  transition-property: translate, filter, box-shadow, background-color, opacity;
+  transition-duration: var(--nb-chart-duration, .14s);
+  transition-timing-function: ease-out;
+}
+
+:is([chart="bars"], [chart="columns"]) > li:is(:hover, :focus-visible)::before,
+[chart="columns"] > li:is(:hover, :focus-visible) > strong,
+[chart="donut"]:not(nb-chart, :has(.nb-divider)):is(:hover, :focus-visible),
+nb-chart .nb-sample:is(:hover, :focus-visible) .nb-reading,
+nb-chart .nb-legend > li:is(:hover, :focus-visible)::before {
+  translate: var(--nb-chart-shift, -1px -3px);
+  filter: saturate(1.3) brightness(1.06);
+}
+
+:is([chart="bars"], [chart="columns"]) > li:is(:hover, :focus-visible)::before {
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, var(--nb-shadow-lg));
+}
+
+:is([chart="bars"], [chart="columns"]) > li:is(:hover, :focus-visible) > strong,
+nb-chart .nb-legend > li:is(:hover, :focus-visible) > strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+:is([chart="bars"], [chart="columns"]) > li:active::before,
+[chart="columns"] > li:active > strong,
+[chart="donut"]:not(nb-chart, :has(.nb-divider)):active,
+nb-chart .nb-sample:active .nb-reading,
+nb-chart .nb-legend > li:active::before {
+  transition-duration: 0s;
+  translate: var(--nb-chart-shift, 2px 2px);
+  filter: brightness(.85);
+}
+:is([chart="bars"], [chart="columns"]) > li:active::before {
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, 1px 1px var(--border-color));
+}
+nb-chart .nb-plot > .nb-sample:active .nb-reading,
+[chart="donut"]:not(nb-chart, :has(.nb-divider)):active {
+  box-shadow: var(--nb-chart-shadow, 1px 1px var(--border-color));
+}
+
+/* Position each legend item's interactive sector over the ring in column one. */
+nb-chart .nb-donut:has(.nb-legend) { position: relative; }
+nb-chart .nb-slice {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+nb-chart .nb-slice path:first-child {
+  fill: transparent;
+  pointer-events: fill;
+}
+nb-chart .nb-slice path:last-child {
+  stroke: var(--border-color);
+  stroke-width: var(--nb-border-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill: var(--segment-color);
+  opacity: 0;
+}
+nb-chart .nb-legend > li:is(:hover, :focus-visible) .nb-slice path:last-child {
+  translate: var(--nb-chart-shift, var(--slice-offset));
+  filter: drop-shadow(var(--nb-chart-shadow, var(--nb-shadow-sm))) brightness(1.1);
+  opacity: 1;
+}
+nb-chart .nb-legend > li:active .nb-slice path:last-child {
+  transition-duration: 0s;
+  translate: var(--nb-chart-shift, 1px 1px);
+  filter: brightness(.85);
+  opacity: 1;
+}
+nb-chart .nb-legend > li:is(:hover, :focus-visible)::before {
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-sm));
+}

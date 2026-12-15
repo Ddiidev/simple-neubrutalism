@@ -78,6 +78,8 @@ O [playground](https://ddiidev.github.io/simple-neubrutalism/playground/#charts)
 
 Escolha [colunas](https://ddiidev.github.io/simple-neubrutalism/playground/#charts) (`columns`), [barras](https://ddiidev.github.io/simple-neubrutalism/playground/#bars) (`bars`), [área](https://ddiidev.github.io/simple-neubrutalism/playground/#area) (`area`) ou [rosca](https://ddiidev.github.io/simple-neubrutalism/playground/#donut) (`donut`). Você também pode trocar o tipo com `grafico.setAttribute('chart', 'bars')`. Alterações posteriores nos elementos `data` atualizam a visualização.
 
+Passe o mouse, pressione ou toque em um item para destacá-lo. Use Tab para percorrer os valores. Na rosca, a fatia e o item da legenda ganham destaque juntos.
+
 Use `min` e `max` para ajustar a escala (padrão de 0 a 100) e `unit` para mostrar a unidade de medida. A área precisa de pelo menos dois pontos. Aplique `color` ao gráfico ou a um ponto específico. Os modificadores `shadow` e `radius` controlam a sombra e o arredondamento das barras, colunas e marcadores.
 
 Na rosca, vários valores não negativos formam fatias proporcionais à soma. A escala é ignorada e o centro mostra o total. Com um único valor, a rosca mostra o progresso na escala definida. Este exemplo exibe 75%.
@@ -87,6 +89,8 @@ Na rosca, vários valores não negativos formam fatias proporcionais à soma. A 
   <data value="15">Meta semanal</data>
 </nb-chart>
 ```
+
+Para manter o destaque sem movimento, use `<nb-chart chart="area" animation="none">` ou desligue **Animações** no playground. A biblioteca também respeita `prefers-reduced-motion`.
 
 ### Gráficos só com CSS
 
@@ -98,8 +102,10 @@ As listas de barras e colunas e a rosca de progresso continuam funcionando sem J
   <li style="--value: 7; --chart-color: #bca4ff">Ter <strong>7</strong></li>
 </ul>
 
-<div chart="donut" style="--value: 75"><strong>75%</strong></div>
+<div chart="donut" animation="none" style="--value: 75"><strong>75%</strong></div>
 ```
+
+O atributo `animation="none"` funciona também nas estruturas legadas `ul[chart]` e `div[chart]`.
 
 ### Estilos isolados (scoped)
 

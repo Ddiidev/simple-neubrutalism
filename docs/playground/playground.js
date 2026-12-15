@@ -96,7 +96,7 @@ const examples = {
   },
   donut: {
     title: 'Gráficos',
-    hint: 'A rosca divide o total entre as fatias. Deixe um único valor para ver o progresso em relação a max.',
+    hint: 'Passe o mouse ou toque em uma fatia ou na legenda para destacá-la. Com um único valor, a rosca mostra o progresso.',
     html: sessionChart('donut')
   },
   area: {
@@ -137,6 +137,8 @@ const adjustments = { radius: '--nb-radius', border: '--nb-border-width' };
 const drafts = new Map();
 const chartTypes = { charts: 'columns', bars: 'bars', donut: 'donut', area: 'area' };
 const isChart = slug => Object.hasOwn(chartTypes, slug);
+const motion = $('#chart-motion');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const hostedBase = 'https://ddiidev.github.io/simple-neubrutalism/';
 let current;
 let dark = false;
@@ -169,7 +171,11 @@ function render() {
   if (isChart(current)) {
     const template = document.createElement('template');
     template.innerHTML = html;
-    const type = template.content.querySelector('nb-chart')?.getAttribute('chart');
+    const chart = template.content.querySelector('nb-chart');
+    const type = chart?.getAttribute('chart');
+    motion.disabled = !chart || reducedMotion.matches;
+    motion.checked = !motion.disabled && chart.getAttribute('animation') !== 'none';
+    $('#motion-control span').textContent = reducedMotion.matches ? 'Movimento reduzido pelo sistema' : 'Animações';
     const slug = Object.keys(chartTypes).find(key => chartTypes[key] === type);
     if (slug && slug !== current) {
       current = slug;
@@ -202,21 +208,36 @@ function render() {
 function setChartNavigation() {
   const types = $('#chart-types');
   types.hidden = !isChart(current);
+  $('#motion-control').hidden = types.hidden;
   types.querySelectorAll('a').forEach(link => {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
 }
 
-// Change just the type, leaving the user's formatting and data untouched.
+// Edit only the opening tag, preserving the user's formatting and data.
+const chartTag = /<nb-chart(?=\s|>)(?:"[^"]*"|'[^']*'|[^'">])*>/i;
 function chartMarkupFor(markup, slug) {
   const type = chartTypes[slug];
-  return markup.replace(/<nb-chart(?=\s|>)(?:"[^"]*"|'[^']*'|[^'">])*>/i, tag => {
+  return markup.replace(chartTag, tag => {
     const attr = /\schart\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i;
     if (!attr.test(tag)) return tag.replace(/>$/, ` chart="${type}">`);
     return tag.replace(attr, ` chart="${type}"`);
   });
 }
+
+motion.addEventListener('change', () => {
+  editor.value = editor.value.replace(chartTag, tag => {
+    const clean = tag.replace(/\sanimation\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '');
+    return motion.checked ? clean : clean.replace(/>$/, ' animation="none">');
+  });
+  drafts.set('chart', editor.value);
+  render();
+});
+
+reducedMotion.addEventListener('change', () => {
+  if (isChart(current)) render();
+});
 
 function chooseExample() {
   const slug = location.hash.slice(1);

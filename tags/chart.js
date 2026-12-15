@@ -53,6 +53,7 @@
     list.style.setProperty('--max', max - min);
     for (const sample of samples) {
       const item = element(doc, 'li', '', sample.label + ' ');
+      item.tabIndex = 0;
       item.style.setProperty('--value', sample.number - min);
       if (sample.color) item.style.setProperty('--chart-color', sample.color);
       item.append(element(doc, 'strong', '', value(sample.number)));
@@ -63,12 +64,35 @@
 
   const palette = ['var(--chart-color, var(--primary-color))', '#bca4ff', '#ff857b', '#76d9a6', '#81caff', '#ffa45e'];
 
+  // The slice and its key share one focus target, even in a script-free preview.
+  function slice(doc, start, end) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = doc.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'nb-slice');
+    const angle = turn => (turn * 2 - .5) * Math.PI;
+    const point = (turn, radius) =>
+      [50 + Math.cos(angle(turn)) * radius, 50 + Math.sin(angle(turn)) * radius].join(' ');
+    // Two arcs per edge also handle a single non-zero slice spanning 360°.
+    const mid = (start + end) / 2;
+    const d = `M${point(start, 49)} A49 49 0 0 1 ${point(mid, 49)} A49 49 0 0 1 ${point(end, 49)}
+      L${point(end, 32)} A32 32 0 0 0 ${point(mid, 32)} A32 32 0 0 0 ${point(start, 32)} Z`;
+    const hit = doc.createElementNS(ns, 'path');
+    hit.setAttribute('d', d);
+    // Keep hit testing stationary when the visible slice lifts.
+    svg.append(hit, hit.cloneNode());
+    svg.style.setProperty('--slice-offset', `${6 * Math.cos(angle(mid))}px ${6 * Math.sin(angle(mid))}px`);
+    return svg;
+  }
+
   function donut({ chart, doc, samples, min, max, value }) {
     const view = element(doc, 'div', 'nb-donut');
     const ring = element(doc, 'div');
     ring.setAttribute('chart', 'donut');
     view.append(ring);
     if (samples.length === 1) {
+      ring.tabIndex = 0;
       const sample = samples[0];
       ring.style.setProperty('--max', max - min);
       ring.style.setProperty('--value', sample.number - min);
@@ -86,6 +110,10 @@
     let sum = 0;
     samples.forEach((sample, i) => {
       const color = sample.color || palette[i % palette.length];
+      const row = element(doc, 'li', '', sample.label);
+      row.tabIndex = 0;
+      row.style.setProperty('--segment-color', color);
+      row.append(element(doc, 'strong', '', value(sample.number)));
       if (sample.number > 0) {
         const start = sum / total;
         sum += sample.number;
@@ -93,10 +121,8 @@
         const divider = element(doc, 'span', 'nb-divider');
         divider.style.transform = 'rotate(' + start + 'turn)';
         ring.append(divider);
+        row.append(slice(doc, start, sum / total));
       }
-      const row = element(doc, 'li', '', sample.label);
-      row.style.setProperty('--segment-color', color);
-      row.append(element(doc, 'strong', '', value(sample.number)));
       legend.append(row);
     });
     ring.style.background = total ? 'conic-gradient(' + segments.join(', ') + ')' : 'var(--none-color)';

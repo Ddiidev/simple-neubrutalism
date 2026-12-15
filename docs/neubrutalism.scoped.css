@@ -761,6 +761,89 @@
     font-size: .8rem;
   }
 }
+:where([nbtl]) [chart][animation=none] {
+  --nb-chart-shift: none;
+  --nb-chart-duration: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([nbtl]) [chart] {
+    --nb-chart-shift: none;
+    --nb-chart-duration: 0s;
+  }
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li::before, :where([nbtl]) [chart=columns] > li > strong, :where([nbtl]) [chart=donut]:not(nb-chart, :has(.nb-divider)), :where([nbtl]) nb-chart .nb-reading, :where([nbtl]) nb-chart .nb-legend > li::before, :where([nbtl]) nb-chart .nb-slice path:last-child {
+  transition-property:
+    translate,
+    filter,
+    box-shadow,
+    background-color,
+    opacity;
+  transition-duration: var(--nb-chart-duration, .14s);
+  transition-timing-function: ease-out;
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li:is(:hover, :focus-visible)::before, :where([nbtl]) [chart=columns] > li:is(:hover, :focus-visible) > strong, :where([nbtl]) [chart=donut]:not(nb-chart, :has(.nb-divider)):is(:hover, :focus-visible), :where([nbtl]) nb-chart .nb-sample:is(:hover, :focus-visible) .nb-reading, :where([nbtl]) nb-chart .nb-legend > li:is(:hover, :focus-visible)::before {
+  translate: var(--nb-chart-shift, -1px -3px);
+  filter: saturate(1.3) brightness(1.06);
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li:is(:hover, :focus-visible)::before {
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, var(--nb-shadow-lg));
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li:is(:hover, :focus-visible) > strong, :where([nbtl]) nb-chart .nb-legend > li:is(:hover, :focus-visible) > strong {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li:active::before, :where([nbtl]) [chart=columns] > li:active > strong, :where([nbtl]) [chart=donut]:not(nb-chart, :has(.nb-divider)):active, :where([nbtl]) nb-chart .nb-sample:active .nb-reading, :where([nbtl]) nb-chart .nb-legend > li:active::before {
+  transition-duration: 0s;
+  translate: var(--nb-chart-shift, 2px 2px);
+  filter: brightness(.85);
+}
+:where([nbtl]) :is([chart=bars], [chart=columns]) > li:active::before {
+  box-shadow: inset 0 0 0 var(--nb-border-width) var(--border-color), var(--nb-chart-shadow, 1px 1px var(--border-color));
+}
+:where([nbtl]) nb-chart .nb-plot > .nb-sample:active .nb-reading,
+:where([nbtl]) [chart=donut]:not(nb-chart, :has(.nb-divider)):active {
+  box-shadow: var(--nb-chart-shadow, 1px 1px var(--border-color));
+}
+:where([nbtl]) nb-chart .nb-donut:has(.nb-legend) {
+  position: relative;
+}
+:where([nbtl]) nb-chart .nb-slice {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+:where([nbtl]) nb-chart .nb-slice path:first-child {
+  fill: transparent;
+  pointer-events: fill;
+}
+:where([nbtl]) nb-chart .nb-slice path:last-child {
+  stroke: var(--border-color);
+  stroke-width: var(--nb-border-width);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill: var(--segment-color);
+  opacity: 0;
+}
+:where([nbtl]) nb-chart .nb-legend > li:is(:hover, :focus-visible) .nb-slice path:last-child {
+  translate: var(--nb-chart-shift, var(--slice-offset));
+  filter: drop-shadow(var(--nb-chart-shadow, var(--nb-shadow-sm))) brightness(1.1);
+  opacity: 1;
+}
+:where([nbtl]) nb-chart .nb-legend > li:active .nb-slice path:last-child {
+  transition-duration: 0s;
+  translate: var(--nb-chart-shift, 1px 1px);
+  filter: brightness(.85);
+  opacity: 1;
+}
+:where([nbtl]) nb-chart .nb-legend > li:is(:hover, :focus-visible)::before {
+  box-shadow: var(--nb-chart-shadow, var(--nb-shadow-sm));
+}
 
 /* tags/select.css */
 :where([nbtl]) nb-select {

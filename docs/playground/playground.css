@@ -98,6 +98,9 @@ aside h2 { margin-bottom: 8px; }
 .tokens { border-top: 2px dashed var(--border-color); border-radius: 0; }
 .tokens label { padding: 10px 0 4px; font-size: .92rem; }
 .tokens output { font: bold .9rem Consolas, monospace; }
+#motion-control[hidden] { display: none; }
+#motion-control { margin-top: 8px; gap: 12px; }
+#chart-motion { flex-shrink: 0; margin: 0; }
 .bar { background: var(--purple); color: var(--ink); border-radius: 6px 6px 0 0; padding: 11px 18px; }
 .result .bar { border-bottom: 3px solid var(--border-color); }
 #chart-types:not([hidden]) {
@@ -149,6 +152,7 @@ aside h2 { margin-bottom: 8px; }
   .examples svg, aside h2 { display: none; }
   .tokens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 22px; }
   .tokens label { grid-row: 1; padding: 0; font-size: .86rem; }
+  #motion-control { grid-area: 3 / 1 / auto / -1; justify-content: center; }
   .bar, #hint { padding: 10px 12px; }
   .bar h2, .bar label { font-size: .95rem; }
   .bar button[size="small"] { font-size: .8rem; padding: 6px 8px; }

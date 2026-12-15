@@ -37,7 +37,21 @@
     check(data.every(node => node.parentNode === chart), type + ' replaced source nodes');
     check(chart.querySelectorAll('.nb-chart-view').length === 1, type + ' duplicated the view');
     check(chart.querySelectorAll(selector).length === 3, type + ' lost a point');
+    check(chart.querySelectorAll('[tabindex="0"]').length === 3, type + ' keyboard targets');
   }
+
+  const ring = chart.querySelector('.nb-donut > div');
+  const slices = chart.querySelectorAll('.nb-slice');
+  check(slices.length === 3, 'missing donut sectors');
+  const size = ring.getBoundingClientRect();
+  const slice = slices[0].getBoundingClientRect();
+  check(Math.abs(size.width - slice.width) < 1 && Math.abs(size.x - slice.x) < 1 &&
+    Math.abs(size.y - slice.y) < 1, 'slice hit areas must align with the ring');
+  chart.setAttribute('animation', 'none');
+  await tick();
+  const sector = chart.querySelector('.nb-slice path:last-child');
+  check(getComputedStyle(sector).transitionDuration === '0s', 'animation opt-out');
+  chart.removeAttribute('animation');
 
   const total = () => chart.querySelector('[chart="donut"] > strong').textContent;
   check(total() === 'Total16', 'donut must sum values regardless of max');
@@ -51,11 +65,13 @@
   chart.setAttribute('min', '2');
   await tick();
   check(total() === '75%', 'single value must use the configured range');
+  check(chart.querySelector('.nb-donut > div').tabIndex === 0, 'progress ring keyboard target');
   data[0].value = '0';
   data[1].value = '0';
   chart.append(data[1]);
   await tick();
   check(total() === 'Total0' && !chart.innerHTML.includes('NaN'), 'empty donut');
+  check(!chart.querySelector('.nb-slice'), 'empty donut must not have interactive sectors');
   result.textContent = 'Passed';
 </script>
 </html>

@@ -1,43 +1,50 @@
-/* Button related styles */
-button {
-  width: 25%;
-  padding: 10px;
-  cursor: pointer;
-  font-weight: bold;
-  color: var(--font-color);
-  background-color: var(--primary-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
-  transition: transform 0.1s ease;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-button:hover {
-  transform: translate(-1px, -1px);
-}
-
-button:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--border-color);
-}
-
+/* Buttons follow their content unless a width is requested. */
+button,
 .nbtl-button {
-  width: 25%;
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
   padding: 10px;
   cursor: pointer;
   font-weight: bold;
-  color: var(--font-color);
+  overflow-wrap: anywhere;
+  color: var(--on-primary-color);
   background-color: var(--primary-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+:is(button, .nbtl-button, input[type="submit"])[full-width] {
+  width: 100%;
+}
+
+:is(button, .nbtl-button)[icon-only] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+:is(button, .nbtl-button, input[type="submit"])[size="small"] {
+  padding: 6px 10px;
+  font-size: .875rem;
+}
+
+button:hover,
+.nbtl-button:hover {
+  transform: translate(-1px, -1px);
 }
 
 .nbtl-button:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-md);
 }
 
+button:active,
 .nbtl-button:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--border-color);
@@ -45,6 +52,7 @@ button:active {
 
 .clear-button {
   color: var(--font-color);
+  background: transparent;
   cursor: pointer;
   transition: transform 0.1s ease;
 }
@@ -52,4 +60,10 @@ button:active {
 .clear-button:hover {
   transform: translate(1px, 1px);
   box-shadow: -2px -2px 0 var(--border-color);
+}
+
+:is(button, .nbtl-button, input[type="submit"]):disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
 }

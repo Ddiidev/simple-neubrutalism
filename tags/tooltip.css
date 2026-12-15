@@ -1,0 +1,25 @@
+/* Tooltip text is exposed with data-tooltip on hover or focus. */
+[data-tooltip] { position: relative; }
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(240px, 90vw);
+  padding: 6px 9px;
+  border: var(--nb-border-width, 3px) solid var(--border-color);
+  border-radius: var(--nb-radius, 5px);
+  box-shadow: var(--nb-shadow-sm, 2px 2px 0 var(--border-color));
+  background: var(--background-color);
+  color: var(--font-color);
+  font-size: .875rem;
+  font-weight: bold;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+[data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { [data-tooltip]::after { transition: none; } }

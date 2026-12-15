@@ -2,8 +2,8 @@
 textarea {
   border: none;
   background-color: var(--background-color-textarea);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   color: var(--font-color);
   width: 100%;
 }

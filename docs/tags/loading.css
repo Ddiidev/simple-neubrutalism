@@ -9,10 +9,10 @@
   width: 0;
   overflow: hidden;
   vertical-align: bottom;
-  animation: dots 1s infinite steps(4, end);
+  animation: nbtl-dots 1s infinite steps(4, end);
 }
 
-@keyframes dots {
+@keyframes nbtl-dots {
   0%   { width: 0; }
   25%  { width: .4em; }
   50%  { width: .8em; }

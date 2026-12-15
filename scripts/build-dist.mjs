@@ -1,4 +1,5 @@
-import { build, transform } from 'esbuild';
+import { transform } from 'esbuild';
+import { bundleCss, scopeCss } from './scoped-css.mjs';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,18 +27,6 @@ async function writeFile(filePath, contents) {
 
 async function readFile(filePath) {
   return fs.readFile(filePath, 'utf8');
-}
-
-async function bundleCss(entryFile, minify) {
-  const result = await build({
-    entryPoints: [entryFile],
-    bundle: true,
-    minify,
-    write: false,
-    logLevel: 'silent'
-  });
-
-  return result.outputFiles[0].text;
 }
 
 async function minifyJs(contents) {
@@ -82,11 +71,14 @@ async function buildRootFiles() {
   const loaderEntry = path.join(rootDir, 'neubrutalism.js');
   const bundledCss = await bundleCss(cssEntry, false);
   const bundledCssMin = await bundleCss(cssEntry, true);
+  const scoped = scopeCss(bundledCss);
   const loaderSource = await readFile(loaderEntry);
   const loaderMin = await minifyJs(loaderSource);
 
   await writeFile(path.join(distDir, 'neubrutalism.css'), bundledCss);
   await writeFile(path.join(distDir, 'neubrutalism.min.css'), bundledCssMin);
+  await writeFile(path.join(distDir, 'neubrutalism.scoped.css'), scoped);
+  await writeFile(path.join(distDir, 'neubrutalism.scoped.min.css'), await minifyCss(scoped));
   await writeFile(path.join(distDir, 'neubrutalism.js'), loaderSource);
   await writeFile(path.join(distDir, 'neubrutalism.min.js'), loaderMin);
 

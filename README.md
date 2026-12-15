@@ -1,110 +1,126 @@
 # Simple Neubrutalism CSS
 
 <p align="center">
-  <img nbtl src="docs/assets/logo.png" alt="Simple Neubrutalism logo" width="220">
+  <img src="docs/assets/logo.png" alt="Simple Neubrutalism" width="180">
 </p>
 
-Uma biblioteca CSS simples e minimalista para criar interfaces com estilo Neubrutalism (Neo-Brutalismo).
+Uma biblioteca de CSS com bordas marcadas, sombras sólidas e temas claro e escuro. Os componentes básicos usam HTML nativo e funcionam sem JavaScript.
 
-## Sobre
+**[Abrir o playground](https://ddiidev.github.io/simple-neubrutalism/playground/)** · [Documentação](https://ddiidev.github.io/simple-neubrutalism/) · [Demo Tomatempo](https://ddiidev.github.io/simple-neubrutalism/tomatempo/)
 
-O Simple Neubrutalism CSS é uma biblioteca com componentes básicos para criar interfaces com o estilo Neo-Brutalista, caracterizado por:
-- Bordas marcantes
-- Sombras pronunciadas
-- Cores vibrantes
-- Visual "bruto" e direto
+## Experimente no navegador
 
-## Características
+Escolha um exemplo, edite o HTML e ajuste a borda e o raio. **Copiar HTML** gera uma página com o link da folha de estilos e seus ajustes. **Restaurar** volta ao exemplo inicial. **Copiar link do exemplo** compartilha o exemplo original, sem enviar suas edições.
 
-- 🎨 Modo claro e escuro
-- 🎯 Foco em simplicidade
-- 📦 Componentes básicos prontos para uso
-- 🗓 Componente customizado de date/datetime
-- 🛠 Fácil de customizar através de variáveis CSS
-- 🪶 Leve e sem dependências
+| Exemplo | O que experimentar |
+| --- | --- |
+| [Botões](https://ddiidev.github.io/simple-neubrutalism/playground/#buttons) | Largura automática, tamanho pequeno, ícone e largura total |
+| [Formulário](https://ddiidev.github.io/simple-neubrutalism/playground/#form) | Campo e botão agrupados, caixa de seleção |
+| [Controles](https://ddiidev.github.io/simple-neubrutalism/playground/#controls) | Volume, interruptor e barra de progresso |
+| [Avisos](https://ddiidev.github.io/simple-neubrutalism/playground/#status) | Badges, tooltip por foco ou mouse e toast com Popover |
+| [Cards e grid](https://ddiidev.github.io/simple-neubrutalism/playground/#layout) | Colunas responsivas, espaçamento e variantes de cartão |
+| [CSS isolado](https://ddiidev.github.io/simple-neubrutalism/playground/#scoped) | O mesmo botão dentro e fora de um contêiner `nbtl` |
 
-## Exemplos
-
-### Modo Claro
-![Modo Claro](reademe_images/mode-light.png)
-
-### Modo Escuro
-![Modo Escuro](reademe_images/mode-dark.png)
+O [Tomatempo](https://ddiidev.github.io/simple-neubrutalism/tomatempo/) combina os componentes em um temporizador com tarefas, sons e histórico. As três tarefas iniciais são exemplos. O navegador guarda as alterações localmente.
 
 ## Uso
 
-1. Adicione o loader unico no `head`:
+Os links do GitHub Pages acompanham o código da documentação. Use esses links para testar os novos componentes e o modo isolado enquanto a versão publicada no npm ainda é a 1.0.3.
+
+### Estilos globais
+
+Inclua a folha no `head` para estilizar a página inteira.
+
 ```html
-<script src="neubrutalism.js"></script>
+<link rel="stylesheet" href="https://ddiidev.github.io/simple-neubrutalism/neubrutalism.css">
 ```
 
-Isso carrega automaticamente `neubrutalism.css` e os JS de `modal`, `tabs`, `select` e `datetime`.
-
-2. Se preferir continuar no modo modular:
 ```html
-<link rel="stylesheet" href="neubrutalism.css">
-<script src="tags/modal.js"></script>
-<script src="tags/tabs.js"></script>
-<script src="tags/select.js"></script>
-<script src="tags/datetime.js"></script>
+<button>Salvar</button>
+<button size="small">Editar</button>
+<button icon-only aria-label="Adicionar">+</button>
+<button full-width>Continuar</button>
+<div nbtl-border>Conteúdo com borda e sombra</div>
 ```
 
-3. Use os atributos e classes em seus elementos:
+### Estilos isolados (scoped)
+
+Use apenas `neubrutalism.scoped.css` e envolva o conteúdo com `nbtl`. O tema e as variáveis podem ser definidos em cada contêiner. A folha isolada preserva as margens da página e dispensa a importação de fontes externas.
+
 ```html
-<!-- Botão com estilo neubrutalism -->
-<button>Clique aqui</button>
+<link rel="stylesheet" href="https://ddiidev.github.io/simple-neubrutalism/neubrutalism.scoped.css">
 
-<!-- Input com estilo neubrutalism -->
-<input type="text" placeholder="Digite algo...">
-
-<!-- Datetime customizado -->
-<nb-datetime name="appointment"></nb-datetime>
-
-<!-- Elemento com borda neubrutalism -->
-<div nbtl-border>Conteúdo</div>
+<button>Botão do site</button>
+<section nbtl class="dark-mode" style="--nb-radius: 12px">
+  <button>Botão da biblioteca</button>
+</section>
 ```
 
-## Instalacao
+Para componentes interativos nesse modo, carregue apenas os módulos JavaScript necessários. O carregador padrão e o pacote `all` também inserem estilos globais.
 
-O projeto agora gera:
+```html
+<script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/datetime.js"></script>
+<section nbtl>
+  <nb-datetime name="appointment"></nb-datetime>
+</section>
+```
 
-- `dist/neubrutalism.css` e `dist/neubrutalism.min.css`
-- `dist/neubrutalism.js` e `dist/neubrutalism.min.js`
-- `dist/neubrutalism.all.js` e `dist/neubrutalism.all.min.js`
-- `dist/tags/*.js`, `dist/tags/*.min.js`, `dist/tags/*.css`, `dist/tags/*.min.css`
+### Cores, tamanhos e foco
 
-Node.js via npm:
+Defina as variáveis em `:root` no modo global ou em `[nbtl]` no modo isolado. Para ativar o tema escuro, adicione `dark-mode` ao elemento raiz ou ao contêiner.
+
+```css
+:root {
+  --primary-color: #FFD93D;
+  --on-primary-color: #171515;
+  --secondary-color: #FFB200;
+  --background-color: #FFF8E3;
+  --font-color: #4C3D3D;
+  --border-color: #4C3D3D;
+  --link-color: #784000;
+  --focus-color: #1D4ED8;
+  --nb-border-width: 3px;
+  --nb-radius: 5px;
+  --nb-shadow-sm: 3px 3px 0 var(--border-color);
+  --nb-shadow-md: 4px 4px 0 var(--border-color);
+  --nb-shadow-lg: 6px 6px 0 var(--border-color);
+  --nb-spacing-sm: 8px;
+  --nb-spacing-md: 16px;
+  --nb-spacing-lg: 24px;
+}
+```
+
+Os valores antigos `--border-size-default`, `--default-rounded-square` e `--box-shadow-size-default` continuam definindo os padrões da borda, do raio e do deslocamento da sombra grande. As novas variáveis têm prioridade quando declaradas explicitamente.
+
+## Versão publicada no npm
 
 ```bash
 npm install @mangarosa/simple-neubrutalism
 ```
 
-CDN via jsDelivr:
+O pacote completo inclui o CSS e os módulos de modal, abas, seleção e data.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/neubrutalism.all.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/neubrutalism.all.min.js"></script>
 ```
 
-CDN modular:
+Para carregar por módulo, escolha os scripts usados pela página.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/neubrutalism.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/tags/select.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/tags/datetime.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/tags/select.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/tags/datetime.min.js"></script>
 ```
 
-## Customização
+## Desenvolvimento
 
-Você pode personalizar as cores e medidas através das variáveis CSS:
+Com Node.js 20 e npm, execute `npm ci`, `npm test` e `npm run build:pages`. O último comando gera os arquivos em `dist/` e sincroniza as cópias usadas pelo site em `docs/`. Edite o CSS na raiz e em `tags/`.
 
-```css
-:root {
-  --primary-color: #FFD93D;
-  --border-color: #4C3D3D;
-  --background-color: #FFF8E3;
-  --font-color: #4C3D3D;
-  --secondary-color: #FFB200;
-  --border-size-default: 3px;
-  --box-shadow-size-default: 6px;
-}
-```
+- `dist/neubrutalism.css` e `dist/neubrutalism.scoped.css` têm versões minificadas. O build local expõe `./css`, `./css.min`, `./css/scoped` e `./css/scoped.min`.
+- `dist/neubrutalism.js` carrega a folha global e os módulos. `dist/neubrutalism.all.js` reúne tudo em um único arquivo.
+- `dist/tags/` contém os arquivos individuais e suas versões minificadas.
+
+### Temas
+
+![Modo claro](reademe_images/mode-light.png)
+![Modo escuro](reademe_images/mode-dark.png)

@@ -16,12 +16,12 @@
 <!-- TOPBAR -->
 <header class="docs-topbar">
   <div style="display:flex;align-items:center;gap:12px;">
-    <button id="menu-toggle" class="docs-hamburger"><i data-lucide="menu"></i></button>
+    <button id="menu-toggle" class="docs-hamburger" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
     <span class="logo"><i data-lucide="zap"></i> Simple Neubrutalism</span>
   </div>
   <div class="actions">
-    <button id="dark-mode-toggle"><i data-lucide="moon"></i></button>
-    <a href="https://github.com/Ddiidev/simple-neubrutalism" target="_blank"><i data-lucide="github"></i></a>
+    <button id="dark-mode-toggle" aria-label="Toggle dark theme"><i data-lucide="moon"></i></button>
+    <a href="https://github.com/Ddiidev/simple-neubrutalism" aria-label="GitHub repository" title="GitHub" target="_blank"><i data-lucide="git-branch"></i></a>
   </div>
 </header>
 
@@ -40,7 +40,10 @@
   </div>
 
   <div class="nav-group">Start</div>
+  <a href="#examples" class="nav-item"><i data-lucide="play"></i> Live examples</a>
   <a href="#getting-started" class="nav-item active"><i data-lucide="rocket"></i> Introduction</a>
+  <a href="#scoped" class="nav-item"><i data-lucide="code"></i> Scoped CSS</a>
+  <a href="#controls" class="nav-item"><i data-lucide="sliders-horizontal"></i> Controls &amp; feedback</a>
 
   <div class="nav-group">Form</div>
   <a href="#button" class="nav-item"><i data-lucide="square"></i> Button</a>
@@ -77,28 +80,47 @@
 
 <!-- MAIN -->
 <main class="docs-main">
-  <section class="docs-section" style="padding-top:0;">
-    <div class="preview-box" style="max-width:320px;margin:0 auto 24px;">
-      <div class="preview-content stack" style="padding:24px;align-items:center;">
-        <img nbtl src="./assets/logo.png" alt="Simple Neubrutalism logo" width="220" height="220">
+  <section class="docs-section" id="examples">
+    <div class="example-intro">
+      <div>
+        <h1>Simple Neubrutalism</h1>
+        <p>Try the components in your browser. Edit the HTML, adjust the theme and copy a working example.</p>
+        <div class="example-links">
+          <a class="nbtl-button" href="./playground/index.html">Open playground →</a>
+          <a class="nbtl-button clear-button" href="./tomatempo/index.html">Tomatempo demo ↗</a>
+        </div>
       </div>
+      <img src="./assets/logo.png" width="156" height="156" alt="">
+    </div>
+    <h2>Live examples</h2>
+    <div class="example-links">
+      <a href="./playground/index.html#buttons">Buttons</a>
+      <a href="./playground/index.html#form">Forms</a>
+      <a href="./playground/index.html#controls">Controls</a>
+      <a href="./playground/index.html#status">Feedback</a>
+      <a href="./playground/index.html#layout">Cards &amp; grid</a>
+      <a href="./playground/index.html#scoped">Scoped CSS</a>
     </div>
   </section>
 
   <!-- ========== GETTING STARTED ========== -->
   <section id="getting-started" class="docs-section">
     <h2><i data-lucide="rocket"></i> Getting Started</h2>
-    <p class="desc">A lightweight, zero-dependency CSS framework for bold neubrutalism interfaces.</p>
+    <p class="desc">For the components shown here, use the stylesheet hosted on Pages. The npm and jsDelivr examples follow the published release, which may be older.</p>
 
     <div class="info-box">
       <h3><i data-lucide="download"></i> Installation</h3>
+      <div class="code-box">
+        <div class="code-header"><span>Global CSS · Pages preview</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="lang-html">&lt;link rel="stylesheet" href="https://ddiidev.github.io/simple-neubrutalism/neubrutalism.css"&gt;</code></pre>
+      </div>
       <div class="code-box">
         <div class="code-header"><span>Node.js / npm</span><button class="copy-btn"><i data-lucide="clipboard"></i> Copy</button></div>
         <pre><code class="lang-bash">npm install @mangarosa/simple-neubrutalism</code></pre>
       </div>
       <div class="code-box" style="margin-top:12px;">
         <div class="code-header"><span>CDN</span><button class="copy-btn"><i data-lucide="clipboard"></i> Copy</button></div>
-        <pre><code class="lang-html">&lt;script src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@1.0.2/dist/neubrutalism.all.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre><code class="lang-html">&lt;script defer src="https://cdn.jsdelivr.net/npm/@mangarosa/simple-neubrutalism@latest/dist/neubrutalism.all.min.js"&gt;&lt;/script&gt;</code></pre>
       </div>
     </div>
 
@@ -124,24 +146,67 @@
           <tr><td>--font-color</td><td>#4C3D3D</td><td>#FFF8E3</td></tr>
           <tr><td>--border-color</td><td>#4C3D3D</td><td>#4C3D3D</td></tr>
           <tr><td>--none-color</td><td>#E6DDC4</td><td>#3D3522</td></tr>
+          <tr><td>--on-primary-color</td><td>#171515</td><td>#171515</td></tr>
+          <tr><td>--link-color</td><td>#784000</td><td>#FFD93D</td></tr>
+          <tr><td>--focus-color</td><td>#1D4ED8</td><td>#81D9FF</td></tr>
         </tbody>
       </table>
+      <p>Set <code>--nb-border-width</code> (3px), <code>--nb-radius</code> (5px), <code>--nb-spacing-sm/md/lg</code> (8/16/24px) and <code>--nb-shadow-sm/md/lg</code> (complete shadows with 3/4/6px offsets) on <code>:root</code> or a scoped wrapper. Existing size variables still set the defaults.</p>
+    </div>
+  </section>
+
+  <section id="scoped" class="docs-section">
+    <h2>Scoped CSS</h2>
+    <p class="desc">Use the scoped stylesheet on its own to style only the contents of an <code>nbtl</code> container. It leaves the page font and margins alone. Add <code>class="dark-mode"</code> to the container for a local dark theme. <a href="./playground/index.html#scoped">Compare both buttons →</a></p>
+    <div class="code-box">
+      <div class="code-header"><span>Scoped CSS · Pages preview</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;link rel="stylesheet" href="https://ddiidev.github.io/simple-neubrutalism/neubrutalism.scoped.css"&gt;
+
+&lt;button&gt;Native button&lt;/button&gt;
+&lt;section nbtl style="--nb-radius: 12px"&gt;
+  &lt;button&gt;Styled button&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+    <p>For interactive components, load only the JS modules you need. The default loader and all-in-one bundle also load global styles.</p>
+  </section>
+
+  <section id="controls" class="docs-section">
+    <h2>Controls &amp; feedback</h2>
+    <p class="desc">Change a range, toggle a switch or open a toast. <a href="./playground/index.html#controls">Edit controls</a> or <a href="./playground/index.html#status">try feedback</a>.</p>
+    <div class="preview-box allow-overflow">
+      <div class="preview-content stack">
+        <input type="range" aria-label="Volume" value="60">
+        <label no-border><input type="checkbox" role="switch" checked> Sound</label>
+        <progress aria-label="Upload" value="75" max="100"></progress>
+        <button class="w-content" data-tooltip="Show confirmation" popovertarget="saved">Save</button>
+        <div data-toast="success" id="saved" role="status" popover>Saved!</div>
+      </div>
+    </div>
+    <div class="code-box">
+      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;input type="range" aria-label="Volume" value="60"&gt;
+&lt;label no-border&gt;&lt;input type="checkbox" role="switch" checked&gt; Sound&lt;/label&gt;
+&lt;progress aria-label="Upload" value="75" max="100"&gt;&lt;/progress&gt;
+&lt;button data-tooltip="Show confirmation" popovertarget="saved"&gt;Save&lt;/button&gt;
+&lt;div data-toast="success" id="saved" role="status" popover&gt;Saved!&lt;/div&gt;</code></pre>
     </div>
   </section>
 
   <!-- ========== BUTTON ========== -->
   <section id="button" class="docs-section">
     <h2><i data-lucide="square"></i> Button</h2>
-    <p class="desc">Three variants: default &lt;button&gt;, enhanced .nbtl-button, and minimal .clear-button.</p>
+    <p class="desc">Buttons fit their content by default. Choose a full-width, compact or icon-only button. <a href="./playground/index.html#buttons">Edit buttons →</a></p>
 
     <div class="preview-box">
       <div class="preview-header"><i data-lucide="eye"></i> Preview</div>
       <div class="preview-content">
         <button>Default</button>
-        <div class="nbtl-button">Enhanced</div>
+        <button size="small">Small</button>
+        <button icon-only aria-label="Add">+</button>
         <button class="clear-button">Clear</button>
         <button dashed>Dashed</button>
         <button class="rounded-full">Rounded</button>
+        <button full-width>Full width</button>
       </div>
     </div>
 
@@ -155,12 +220,14 @@
           <div class="code-header"><span>HTML</span><button class="copy-btn"><i data-lucide="clipboard"></i> Copy</button></div>
           <pre><code class="lang-html">&lt;button&gt;Default Button&lt;/button&gt;
 
-&lt;div class="nbtl-button"&gt;Enhanced Button&lt;/div&gt;
+&lt;button size="small"&gt;Small&lt;/button&gt;
+&lt;button icon-only aria-label="Add"&gt;+&lt;/button&gt;
+&lt;button full-width&gt;Full width&lt;/button&gt;
 
 &lt;button class="clear-button"&gt;Clear Button&lt;/button&gt;
 
 &lt;!-- Modifiers --&gt;
-&lt;button rounded-full&gt;Rounded&lt;/button&gt;
+&lt;button class="rounded-full"&gt;Rounded&lt;/button&gt;
 &lt;button dashed&gt;Dashed&lt;/button&gt;
 &lt;button dots&gt;Dotted&lt;/button&gt;
 &lt;button no-border&gt;No Border&lt;/button&gt;</code></pre>
@@ -405,7 +472,7 @@ btn.addEventListener('click', () => {
     <div class="preview-box">
       <div class="preview-header"><i data-lucide="eye"></i> Preview</div>
       <div class="preview-content">
-        <img nbtl src="/docs/assets/logo.png" alt="Example"height="150">
+        <img nbtl src="./assets/logo.png" alt="Example" height="150">
       </div>
     </div>
 
@@ -495,7 +562,15 @@ btn.addEventListener('click', () => {
   <!-- ========== GRID ========== -->
   <section id="grid" class="docs-section">
     <h2><i data-lucide="layout-grid"></i> Grid</h2>
-    <p class="desc">CSS grid and flex layout using custom &lt;grid&gt; and &lt;gridflex&gt; elements.</p>
+    <p class="desc">Use grid on a div for responsive columns. Set gap to sm, md, lg or none on flex and grid containers. The original grid and gridflex elements still work. <a href="./playground/index.html#layout">Edit the layout →</a></p>
+    <div class="code-box">
+      <div class="code-header"><span>Cards &amp; grid</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;div grid gap="md"&gt;
+  &lt;article card="accent"&gt;Featured&lt;/article&gt;
+  &lt;article card="muted"&gt;Secondary&lt;/article&gt;
+  &lt;article card="flat"&gt;No shadow&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+    </div>
 
     <div class="preview-box">
       <div class="preview-header"><i data-lucide="eye"></i> Preview - grid</div>

@@ -13,10 +13,10 @@
 .dropdown-button {
   width: auto;
   background-color: var(--primary-color);
-  color: var(--font-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
-  padding: 10px 20px;
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
+  color: var(--on-primary-color);
   cursor: pointer;
   font-family: var(--font-family);
   position: relative;
@@ -30,7 +30,7 @@
 
 .dropdown-button:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .dropdown-content {
@@ -42,8 +42,8 @@
   background-color: var(--background-color);
   min-width: max(100%, 180px);
   width: max-content;
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   z-index: 2000;
   padding: 0;
   display: flex;
@@ -70,7 +70,7 @@
 .dropdown-content * {
   display: block;
   width: 100%;
-  padding: 10px 16px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   text-align: center;
   font-weight: bold;
   font-family: var(--font-family);
@@ -135,10 +135,10 @@
 }
 .dropdown-content::-webkit-scrollbar-track {
   background: var(--none-color);
-  border-left: 3px solid var(--border-color);
+  border-left: var(--nb-border-width) solid var(--border-color);
 }
 .dropdown-content::-webkit-scrollbar-thumb {
   background: var(--primary-color);
-  border-left: 3px solid var(--border-color);
-  border-bottom: 3px solid var(--border-color);
+  border-left: var(--nb-border-width) solid var(--border-color);
+  border-bottom: var(--nb-border-width) solid var(--border-color);
 }

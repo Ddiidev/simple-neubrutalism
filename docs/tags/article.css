@@ -2,10 +2,17 @@
 article {
   position: relative;
   background-color: var(--background-color);
-  border: 3px solid var(--border-color);
-  padding: 20px;
-  box-shadow: 6px 6px 0 var(--border-color);
+  border: var(--nb-border-width, 3px) solid var(--border-color);
+  --card-padding: 20px;
+  padding: var(--card-padding);
+  box-shadow: var(--nb-shadow-lg, 6px 6px 0 var(--border-color));
 }
+
+/* Surface variants for cards and panels. */
+article[card], article[data-card] { --card-padding: var(--nb-spacing-md, 16px); }
+article[card="flat"], article[data-card="flat"] { box-shadow: none; }
+article[card="accent"], article[data-card="accent"] { background-color: var(--primary-color); color: var(--on-primary-color, var(--font-color)); }
+article[card="muted"], article[data-card="muted"] { background-color: var(--none-color); }
 
 article>header {
   position: sticky;
@@ -13,11 +20,12 @@ article>header {
   background-color: var(--background-color);
   z-index: 10;
   border: none;
-  border-bottom: 3px solid var(--border-color);
-  padding-left: 20px;
-  padding-right: 20px;
-  margin-left: -20px;
-  margin-right: -20px;
+  border-bottom: var(--nb-border-width) solid var(--border-color);
+  padding-top: var(--nb-spacing-sm, 8px);
+  padding-bottom: var(--nb-spacing-sm, 8px);
+  color: var(--font-color);
+  padding-inline: var(--card-padding);
+  margin-inline: calc(-1 * var(--card-padding));
 }
 
 article>footer {
@@ -26,11 +34,10 @@ article>footer {
   background-color: var(--background-color);
   z-index: 10;
   border: none;
-  border-top: 3px solid var(--border-color);
-  padding-left: 20px;
-  padding-right: 20px;
-  margin-left: -20px;
-  margin-right: -20px;
+  border-top: var(--nb-border-width) solid var(--border-color);
+  color: var(--font-color);
+  padding-inline: var(--card-padding);
+  margin-inline: calc(-1 * var(--card-padding));
 }
 
 /* Window variant */
@@ -44,14 +51,15 @@ article[window]>header {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: var(--nb-spacing-sm, 8px) var(--nb-spacing-md, 16px);
   margin: 0;
   font-size: 12px;
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   background-color: var(--secondary-color);
-  border-bottom: 3px solid var(--border-color);
+  color: var(--on-primary-color);
+  border-bottom: var(--nb-border-width) solid var(--border-color);
 }
 
 article[window]>header svg {

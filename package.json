@@ -26,9 +26,12 @@
     "./all.min": "./dist/neubrutalism.all.min.js",
     "./css": "./dist/neubrutalism.css",
     "./css.min": "./dist/neubrutalism.min.css",
+    "./css/scoped": "./dist/neubrutalism.scoped.css",
+    "./css/scoped.min": "./dist/neubrutalism.scoped.min.css",
     "./tags/*": "./dist/tags/*"
   },
   "scripts": {
+    "test": "npm run build && node --test",
     "build": "node scripts/build-dist.mjs",
     "prepublishOnly": "npm run build",
     "sync:docs": "node scripts/sync-pages-assets.mjs",
@@ -38,6 +41,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "esbuild": "^0.25.1"
+    "esbuild": "^0.25.1",
+    "postcss": "^8.5.35"
   }
 }

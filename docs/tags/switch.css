@@ -1,0 +1,37 @@
+/* The native checkbox retains its keyboard and form behavior. */
+input[type="checkbox"][role="switch"] {
+  appearance: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  padding: 2px;
+  border: var(--nb-border-width) solid var(--border-color);
+  border-radius: 999px;
+  background: var(--none-color);
+  box-shadow: var(--nb-shadow-sm);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+input[type="checkbox"][role="switch"]::after {
+  content: "";
+  display: block;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--font-color);
+  transition: transform .15s ease;
+}
+
+input[type="checkbox"][role="switch"]:checked {
+  background: var(--primary-color);
+}
+
+input[type="checkbox"][role="switch"]:checked::after {
+  transform: translateX(20px);
+  background: var(--on-primary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"][role="switch"]::after { transition: none; }
+}

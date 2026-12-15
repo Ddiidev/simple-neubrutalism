@@ -1,0 +1,17 @@
+/* Progress indicator */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 18px;
+  border: var(--nb-border-width, 3px) solid var(--border-color);
+  border-radius: var(--nb-radius, 5px);
+  overflow: hidden;
+  background: var(--none-color);
+}
+progress::-webkit-progress-bar { background: var(--none-color); }
+progress::-webkit-progress-value { background: var(--primary-color); }
+progress::-moz-progress-bar { background: var(--primary-color); }
+progress:indeterminate::-webkit-progress-bar { background: repeating-linear-gradient(135deg, var(--primary-color) 0 10px, var(--none-color) 10px 20px); }
+progress:indeterminate::-moz-progress-bar { background: repeating-linear-gradient(135deg, var(--primary-color) 0 10px, var(--none-color) 10px 20px); }

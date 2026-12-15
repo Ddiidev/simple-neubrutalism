@@ -27,13 +27,13 @@ nb-select[disabled] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   font-weight: bold;
   font-family: var(--font-family);
   font-size: 1rem;
   color: var(--font-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   background-color: var(--background-color);
   cursor: pointer;
   transition: transform 0.1s ease;
@@ -63,12 +63,12 @@ nb-select[open] .nb-select-icon {
   left: 0;
   width: 100%;
   overflow-y: auto;
-  border: 3px solid var(--border-color);
-  box-shadow: 6px 6px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
   background-color: var(--background-color);
   display: none;
   z-index: 9999 !important;
-  border-radius: var(--default-rounded-square);
+  border-radius: var(--nb-radius);
 }
 
 .nb-select-popover::-webkit-scrollbar {
@@ -76,12 +76,12 @@ nb-select[open] .nb-select-icon {
 }
 .nb-select-popover::-webkit-scrollbar-track {
   background: var(--none-color);
-  border-left: 3px solid var(--border-color);
+  border-left: var(--nb-border-width) solid var(--border-color);
 }
 .nb-select-popover::-webkit-scrollbar-thumb {
   background: var(--primary-color);
-  border-left: 3px solid var(--border-color);
-  border-bottom: 3px solid var(--border-color);
+  border-left: var(--nb-border-width) solid var(--border-color);
+  border-bottom: var(--nb-border-width) solid var(--border-color);
 }
 
 nb-select[open] .nb-select-popover {
@@ -97,7 +97,7 @@ nb-select[open] .nb-select-popover {
   width: 100%;
   display: block;
   text-align: left;
-  padding: 10px 12px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   background: transparent;
   border: none;
   border-bottom: 2px dashed var(--border-color);
@@ -127,6 +127,7 @@ nb-select[open] .nb-select-popover {
 
 .nb-select-option.is-selected {
   background-color: var(--primary-color);
+  color: var(--on-primary-color);
 }
 
 /* Separator variants */

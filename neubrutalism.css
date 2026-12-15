@@ -6,6 +6,9 @@
 @import url('./tags/tabs.css');
 @import url('./tags/input.css');
 @import url('./tags/checkbox.css');
+@import url('./tags/switch.css');
+@import url('./tags/range.css');
+@import url('./tags/progress.css');
 @import url('./tags/select.css');
 @import url('./tags/datetime.css');
 @import url('./tags/table.css');
@@ -18,11 +21,29 @@
 @import url('./tags/loading.css');
 @import url('./tags/textarea.css');
 @import url('./tags/dropdown.css');
+@import url('./tags/toast.css');
+@import url('./tags/tooltip.css');
 @import url('./tags/scrollbar.css');
 @import url('./tags/utilities.css');
 @import url('./tags/essentials.css');
+@import url('./tags/gap.css');
 
 :root {
+  /* Keep existing size overrides as defaults for the new tokens. */
+  --border-size-default: 3px;
+  --box-shadow-size-default: 6px;
+  --default-rounded-square: 5px;
+  --nb-border-width: var(--border-size-default);
+  --nb-radius: var(--default-rounded-square);
+  --nb-shadow-sm: 3px 3px 0 var(--border-color);
+  --nb-shadow-md: 4px 4px 0 var(--border-color);
+  --nb-shadow-lg: var(--box-shadow-size-default) var(--box-shadow-size-default) 0 var(--border-color);
+  --nb-spacing-sm: 8px;
+  --nb-spacing-md: 16px;
+  --nb-spacing-lg: 24px;
+  --on-primary-color: #171515;
+  --focus-color: #1d4ed8;
+  --link-color: #784000;
   --primary-color: #FFD93D;
   --border-color: #4C3D3D;
   --background-color: #FFF8E3;
@@ -32,7 +53,6 @@
   --none-color: #E6DDC4;
   --font-family: "Kode Mono", "Space Mono", monospace;
   --modal-neubrutalis: rgba(76, 61, 61, 0.5);
-  --default-rounded-square: 5px;
 }
 
 .dark-mode {
@@ -44,18 +64,25 @@
   --secondary-color: #FFD93D;
   --none-color: #3D3522;
   --modal-neubrutalis: rgba(255, 248, 227, 0.5);
+  --on-primary-color: #171515;
+  --focus-color: #81d9ff;
+  --link-color: #FFD93D;
 }
 
 * {
-  border-radius: var(--default-rounded-square);
+  border-radius: var(--nb-radius);
   box-sizing: border-box;
   font-family: var(--font-family);
 }
 
-:focus {
-  outline: unset;
-  outline-style: unset;
-  outline-offset: unset;
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+[nbtl-border] {
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
 }
 
 body {

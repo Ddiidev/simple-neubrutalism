@@ -1,0 +1,25 @@
+/* Toast region. Add role="status" for assistive technology announcements. */
+[data-toast-region] {
+  position: fixed;
+  z-index: 1000;
+  right: var(--nb-spacing-md, 16px);
+  bottom: var(--nb-spacing-md, 16px);
+  display: grid;
+  gap: var(--nb-spacing-sm, 8px);
+  width: min(360px, calc(100vw - 32px));
+}
+[data-toast][popover] {
+  inset: auto var(--nb-spacing-md) var(--nb-spacing-md) auto;
+  margin: 0;
+  max-width: calc(100% - 2 * var(--nb-spacing-md));
+}
+[data-toast] {
+  padding: var(--nb-spacing-md, 16px);
+  border: var(--nb-border-width, 3px) solid var(--border-color);
+  border-radius: var(--nb-radius, 5px);
+  box-shadow: var(--nb-shadow-md, 4px 4px 0 var(--border-color));
+  background: var(--background-color);
+  color: var(--font-color);
+}
+[data-toast="success"] { background: var(--success-color, #2ecc71); color: var(--on-primary-color, #171515); }
+[data-toast="error"] { background: var(--error-color, #e74c3c); color: var(--on-primary-color, #171515); }

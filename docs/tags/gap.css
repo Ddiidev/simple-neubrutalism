@@ -1,0 +1,9 @@
+/* Spacing helpers. Use gap="sm|md|lg" on flex/grid containers. */
+[gap] { gap: var(--nb-spacing-md, 16px); }
+[gap="none"] { gap: 0; }
+[gap="sm"] { gap: var(--nb-spacing-sm, 8px); }
+[gap="md"] { gap: var(--nb-spacing-md, 16px); }
+[gap="lg"] { gap: var(--nb-spacing-lg, 24px); }
+.gap-sm { gap: var(--nb-spacing-sm, 8px) !important; }
+.gap-md { gap: var(--nb-spacing-md, 16px) !important; }
+.gap-lg { gap: var(--nb-spacing-lg, 24px) !important; }

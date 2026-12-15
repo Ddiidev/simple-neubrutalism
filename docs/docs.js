@@ -10,10 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlaygrounds();
   initDemoModal();
   initColorMenu();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });
 
 const docsSearchAliases = {
+  examples: ['demo', 'live preview', 'playground', 'tomatempo'],
+  scoped: ['scoped', 'isolated', 'nbtl', 'local', 'isolation'],
+  controls: ['switch', 'range', 'slider', 'progress', 'toast', 'tooltip', 'feedback'],
   'getting-started': ['install', 'installation', 'setup', 'import', 'loader', 'head', 'css', 'javascript'],
   button: ['buttons', 'action', 'cta', 'click'],
   input: ['field', 'form', 'text', 'password', 'number'],
@@ -26,7 +29,7 @@ const docsSearchAliases = {
   image: ['img', 'photo', 'media'],
   table: ['data', 'rows', 'columns'],
   loading: ['spinner', 'progress', 'busy'],
-  grid: ['layout', 'columns', 'responsive'],
+  grid: ['layout', 'columns', 'responsive', 'cards', 'gap', 'spacing'],
   article: ['card', 'panel', 'window'],
   dropdown: ['menu', 'popover', 'list'],
   select: ['combobox', 'options', 'picker'],
@@ -77,7 +80,7 @@ function updateDarkModeIcon() {
   const toggle = document.getElementById('dark-mode-toggle');
   const isDark = document.documentElement.classList.contains('dark-mode');
   toggle.innerHTML = isDark ? '<i data-lucide="sun"></i>' : '<i data-lucide="moon"></i>';
-  lucide.createIcons({ nodes: [toggle] });
+  window.lucide?.createIcons({ nodes: [toggle] });
 }
 
 /* ===== MOBILE SIDEBAR ===== */
@@ -328,7 +331,7 @@ function initScrollSpy() {
   sections.forEach(s => observer.observe(s));
 
   if (window.location.hash) {
-    const t = document.querySelector(window.location.hash);
+    const t = document.getElementById(window.location.hash.slice(1));
     if (t) setTimeout(() => scrollToSection(t.id), 100);
   }
 }
@@ -350,14 +353,17 @@ function initCodeTabs() {
 /* ===== COPY ===== */
 function initCopyButtons() {
   document.querySelectorAll('.code-box .copy-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const code = btn.closest('.code-box').querySelector('code').textContent;
-      navigator.clipboard.writeText(code).then(() => {
+      try {
+        await navigator.clipboard.writeText(code);
         const orig = btn.innerHTML;
         btn.innerHTML = '<i data-lucide="check"></i> Copied';
-        lucide.createIcons({ nodes: [btn] });
-        setTimeout(() => { btn.innerHTML = orig; lucide.createIcons({ nodes: [btn] }); }, 1500);
-      });
+        window.lucide?.createIcons({ nodes: [btn] });
+        setTimeout(() => { btn.innerHTML = orig; }, 1500);
+      } catch {
+        window.prompt('Copy the example', code);
+      }
     });
   });
 }
@@ -780,7 +786,7 @@ const playgroundConfigs = {
     ],
     render(v) {
       const attrs = ['nbtl', v.noBorder ? 'no-border' : '', v.roundedFull ? 'class="rounded-full"' : ''].filter(Boolean);
-      const code = `<img ${attrs.join(' ')} src="https://picsum.photos/200/150" alt="Example">`;
+      const code = `<img ${attrs.join(' ')} src="./assets/logo.png" width="150" alt="Example">`;
       return { html: code, code };
     }
   },

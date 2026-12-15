@@ -1,7 +1,12 @@
-grid {
+grid, [grid], [data-grid] {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	gap: var(--nb-spacing-md, 16px);
+}
+
+grid>*, [grid]>*, [data-grid]>* {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 grid>* {
@@ -17,7 +22,7 @@ grid>* {
 gridflex {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 16px;
+	gap: var(--nb-spacing-md, 16px);
 }
 
 gridflex>* {

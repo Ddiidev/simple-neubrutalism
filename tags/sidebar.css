@@ -6,27 +6,27 @@
   width: 280px;
   height: 100vh;
   background-color: var(--background-color);
-  border-right: 3px solid var(--border-color);
-  box-shadow: 6px 0 0 var(--border-color);
+  border-right: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
   overflow-y: auto;
   z-index: 100;
   transition: transform 0.3s ease;
 }
 
 .nbtl-sidebar-header {
-  padding: 16px;
+  padding: var(--nb-spacing-md);
   font-weight: bold;
   font-size: 14px;
-  border-bottom: 3px solid var(--border-color);
+  border-bottom: var(--nb-border-width) solid var(--border-color);
   background-color: var(--primary-color);
-  color: var(--font-color);
+  color: var(--on-primary-color);
 }
 
 .nbtl-sidebar-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: var(--nb-spacing-sm);
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   font-weight: bold;
   font-size: 14px;
   color: var(--font-color);
@@ -44,15 +44,16 @@
 }
 
 .nbtl-sidebar-item.active {
+  color: var(--on-primary-color);
   background-color: var(--primary-color);
   border-left: 4px solid var(--border-color);
 }
 
 .nbtl-sidebar-group {
-  padding: 8px 16px 4px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md) 4px;
   font-size: 11px;
   font-weight: bold;
   text-transform: uppercase;
-  color: var(--secondary-color);
+  color: var(--link-color, var(--secondary-color));
   letter-spacing: 1px;
 }

@@ -9,25 +9,26 @@
 .tablinks {
   background-color: var(--background-color);
   border: none;
-  outline: none;
   cursor: pointer;
-  padding: 14px 16px;
+  padding: var(--nb-spacing-md) var(--nb-spacing-md);
   transition: background-color 0.3s ease;
   font-weight: bold;
   color: var(--font-color);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
-  border: 3px solid var(--border-color);
-  box-shadow: -3px -3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .tablinks.active {
   transform: translate(-2px, -2px);
   box-shadow: -2px -2px 0px rgba(0, 0, 0, 1);
   background-color: var(--primary-color);
+  color: var(--on-primary-color);
 }
 
 .tablinks:hover {
+  color: var(--font-color);
   transform: translate(1px, 1px);
   background-color: var(--none-color);
 }
@@ -35,10 +36,10 @@
 .tabcontent {
   display: none;
   padding: 20px;
-  animation: fadeEffect 0.5s;
+  animation: nbtl-fade 0.5s;
 }
 
-@keyframes fadeEffect {
+@keyframes nbtl-fade {
   from {
     opacity: 0;
   }

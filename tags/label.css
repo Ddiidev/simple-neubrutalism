@@ -1,10 +1,10 @@
 /* Label related styles */
 label {
   display: inline-block;
-  padding: 8px 16px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   font-weight: bold;
   color: var(--font-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }

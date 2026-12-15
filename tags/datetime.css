@@ -28,13 +28,13 @@ nb-datetime[disabled] {
 .nb-datetime-display {
   flex: 1;
   min-width: 0;
-  padding: 16px;
+  padding: var(--nb-spacing-md);
   font-weight: bold;
   font-family: var(--font-family);
   font-size: 1rem;
   color: var(--font-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 6px 6px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
   background-color: var(--background-color);
   cursor: pointer;
   transition: transform 0.1s ease;
@@ -53,19 +53,19 @@ nb-datetime[open] .nb-datetime-display {
 .nb-datetime-toggle {
   width: auto !important;
   min-width: 58px;
-  margin-left: -3px;
-  padding: 0 16px;
+  margin-left: calc(-1 * var(--nb-border-width));
+  padding: 0 var(--nb-spacing-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 6px 6px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
 }
 
 .nb-datetime-toggle::before {
   content: "";
   width: 16px;
   height: 14px;
-  border: 2px solid var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
   background:
     linear-gradient(var(--border-color), var(--border-color)) 0 4px / 100% 2px no-repeat,
     linear-gradient(var(--border-color), var(--border-color)) 3px 0 / 2px 4px no-repeat,
@@ -78,9 +78,9 @@ nb-datetime[open] .nb-datetime-display {
   top: calc(100% + 12px);
   left: 0;
   width: min(320px, calc(100vw - 32px));
-  padding: 16px;
-  border: 3px solid var(--border-color);
-  box-shadow: 6px 6px 0 var(--border-color);
+  padding: var(--nb-spacing-md);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-lg);
   background-color: var(--background-color);
   display: none;
   z-index: 2500;
@@ -94,7 +94,7 @@ nb-datetime[open] .nb-datetime-popover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--nb-spacing-sm);
   margin-bottom: 14px;
 }
 
@@ -122,7 +122,7 @@ nb-datetime[open] .nb-datetime-popover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 3px 3px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .nb-datetime-nav span {
@@ -134,7 +134,7 @@ nb-datetime[open] .nb-datetime-popover {
 .nb-datetime-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--nb-spacing-sm);
 }
 
 .nb-datetime-weekdays {
@@ -145,14 +145,15 @@ nb-datetime[open] .nb-datetime-popover {
   text-align: center;
   font-size: 0.75rem;
   font-weight: bold;
-  color: var(--secondary-color);
+  color: var(--link-color, var(--secondary-color));
   text-transform: uppercase;
 }
 
 .nb-datetime-day {
+  color: var(--font-color);
   width: 100% !important;
   padding: 8px 0;
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   background-color: var(--background-color);
 }
 
@@ -165,6 +166,7 @@ nb-datetime[open] .nb-datetime-popover {
 }
 
 .nb-datetime-day.is-selected {
+  color: var(--on-primary-color);
   background-color: var(--primary-color);
 }
 
@@ -172,7 +174,7 @@ nb-datetime[open] .nb-datetime-popover {
   opacity: 0.3;
   cursor: not-allowed;
   transform: none;
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .nb-datetime-time {
@@ -181,18 +183,18 @@ nb-datetime[open] .nb-datetime-popover {
   border-top: 2px dashed var(--border-color);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  gap: 8px;
+  gap: var(--nb-spacing-sm);
   align-items: center;
 }
 
 .nb-datetime-time select {
   width: 100%;
-  padding: 10px 12px;
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
   font-weight: bold;
   font-family: var(--font-family);
   color: var(--font-color);
-  border: 3px solid var(--border-color);
-  box-shadow: 3px 3px 0 var(--border-color);
+  border: var(--nb-border-width) solid var(--border-color);
+  box-shadow: var(--nb-shadow-sm);
   background-color: var(--background-color);
   cursor: pointer;
 }
@@ -207,16 +209,17 @@ nb-datetime[open] .nb-datetime-popover {
   padding-top: 14px;
   border-top: 2px dashed var(--border-color);
   display: flex;
-  gap: 10px;
+  gap: var(--nb-spacing-sm);
 }
 
 .nb-datetime-action {
   flex: 1 1 0;
-  padding: 10px 14px;
-  box-shadow: 3px 3px 0 var(--border-color);
+  padding: var(--nb-spacing-sm) var(--nb-spacing-md);
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .nb-datetime-action[data-action="clear"] {
+  color: var(--font-color);
   background-color: var(--none-color);
 }
 

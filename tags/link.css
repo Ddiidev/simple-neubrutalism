@@ -1,6 +1,6 @@
 /* Link related styles */
 a {
-  color: var(--secondary-color);
+  color: var(--link-color, var(--secondary-color));
   text-decoration: none;
-  border-bottom: 3px solid var(--border-color);
+  border-bottom: var(--nb-border-width) solid var(--border-color);
 }

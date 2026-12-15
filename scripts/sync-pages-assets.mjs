@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bundleCss, scopeCss } from './scoped-css.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,5 +20,7 @@ await fs.copyFile(
   path.join(docsRoot, 'neubrutalism.js')
 );
 await fs.cp(sourceTags, docsTags, { recursive: true, force: true });
+const bundled = await bundleCss(path.join(repoRoot, 'neubrutalism.css'));
+await fs.writeFile(path.join(docsRoot, 'neubrutalism.scoped.css'), scopeCss(bundled));
 
 console.log('GitHub Pages assets synced into docs/.');

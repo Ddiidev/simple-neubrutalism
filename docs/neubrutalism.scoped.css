@@ -581,9 +581,37 @@
 :where([nbtl]) nb-chart .nb-donut strong {
   position: relative;
 }
-:where([nbtl]) nb-chart .nb-donut > [chart=donut] > strong {
-  align-content: center;
+:where([nbtl]) nb-chart .nb-donut > [chart=donut] > strong,
+:where([nbtl]) nb-chart .nb-donut-detail {
   font-size: clamp(1rem, 5cqi, 1.3rem);
+}
+:where([nbtl]) nb-chart .nb-donut-total,
+:where([nbtl]) nb-chart .nb-donut-detail {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding-inline: .2em;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  text-align: center;
+}
+:where([nbtl]) nb-chart .nb-donut-detail {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  width: 65%;
+  height: 65%;
+  margin: auto;
+  clip-path: inset(50%);
+  pointer-events: none;
+  z-index: 1;
+}
+:where([nbtl]) nb-chart .nb-donut:has(.nb-legend > li:is(:hover, :focus-visible)) .nb-donut-total {
+  opacity: 0;
+}
+:where([nbtl]) nb-chart .nb-legend > li:hover > .nb-donut-detail,
+:where([nbtl]) nb-chart .nb-donut:not(:has(.nb-legend > li:hover)) .nb-legend > li:focus-visible > .nb-donut-detail {
+  clip-path: none;
 }
 :where([nbtl]) nb-chart .nb-donut small {
   font-size: .65em;

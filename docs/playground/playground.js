@@ -96,7 +96,7 @@ const examples = {
   },
   donut: {
     title: 'Gráficos',
-    hint: 'Passe o mouse ou toque em uma fatia ou na legenda para destacá-la. Com um único valor, a rosca mostra o progresso.',
+    hint: 'Passe o mouse sobre uma fatia ou a legenda para ver o valor e a porcentagem no centro. Use Tab para navegar pela legenda. Ao sair, o total volta.',
     html: sessionChart('donut')
   },
   area: {

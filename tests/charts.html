@@ -61,6 +61,27 @@
   check(total() === 'Total20', 'updating a value must update the sum');
   check(chart.querySelector('.nb-legend').textContent.includes('Tuesday'), 'label did not update');
 
+  const center = chart.querySelector('.nb-donut-total');
+  const firstLegend = chart.querySelector('.nb-legend > li');
+  const firstDetail = firstLegend.querySelector('.nb-donut-detail');
+  check(center?.textContent === 'Total20', 'donut center must show the total');
+  check(firstDetail?.firstElementChild.textContent === '8' && firstDetail.lastElementChild.textContent === '40%',
+    'legend detail must include the value and percentage');
+  check(getComputedStyle(firstDetail).clipPath.includes('inset'),
+    'legend detail must stay hidden before interaction');
+  firstLegend.focus();
+  await tick();
+  check(firstLegend.matches(':focus-visible'), 'legend must expose keyboard focus');
+  check(getComputedStyle(firstDetail).clipPath === 'none',
+    'focused legend detail must be visible');
+  check(getComputedStyle(center).opacity === '0', 'focused legend must hide the total');
+  firstLegend.blur();
+  await tick();
+  check(getComputedStyle(firstDetail).clipPath.includes('inset'),
+    'legend detail must hide after leaving the interaction');
+  check(getComputedStyle(center).opacity === '1' && center.textContent === 'Total20',
+    'donut center must restore the total after leaving the interaction');
+
   chart.replaceChildren(data[0]);
   chart.setAttribute('min', '2');
   await tick();
@@ -71,6 +92,7 @@
   chart.append(data[1]);
   await tick();
   check(total() === 'Total0' && !chart.innerHTML.includes('NaN'), 'empty donut');
+  check(chart.querySelector('.nb-donut-detail small').textContent === '0%', 'empty donut share');
   check(!chart.querySelector('.nb-slice'), 'empty donut must not have interactive sectors');
   result.textContent = 'Passed';
 </script>

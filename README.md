@@ -82,7 +82,7 @@ Passe o mouse, pressione ou toque em um item para destacá-lo. Use Tab para perc
 
 Use `min` e `max` para ajustar a escala (padrão de 0 a 100) e `unit` para mostrar a unidade de medida. A área precisa de pelo menos dois pontos. Aplique `color` ao gráfico ou a um ponto específico. Os modificadores `shadow` e `radius` controlam a sombra e o arredondamento das barras, colunas e marcadores.
 
-Na rosca, vários valores não negativos formam fatias proporcionais à soma. A escala é ignorada e o centro mostra o total. Com um único valor, a rosca mostra o progresso na escala definida. Este exemplo exibe 75%.
+Na rosca, vários valores não negativos formam fatias proporcionais à soma, independentemente da escala. O centro mostra o total e, ao passar o mouse sobre uma fatia ou sua legenda, exibe o valor da fatia e sua porcentagem do total. Use Tab para ver os mesmos dados pelo teclado. Ao sair da fatia ou tirar o foco da legenda, o total volta. Com um único valor, a rosca mostra o progresso na escala definida. Este exemplo exibe 75%.
 
 ```html
 <nb-chart chart="donut" max="20" color="#76d9a6">

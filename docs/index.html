@@ -557,7 +557,7 @@ btn.addEventListener('click', () => {
       </div>
     </div>
     <p class="desc">Load the stylesheet and <code>chart.js</code> once. The default range is 0 to 100. Set <code>min</code> and <code>max</code> to change it and <code>unit</code> to label values. Set <code>color</code> on the chart or an individual point. Use <code>shadow</code> for depth and <code>radius</code> for bar corners or area markers.</p>
-    <p class="desc">Hover, press or tap an item to highlight it. Use Tab to focus each value. Donut slices and their legend entries highlight together. Set <code>animation="none"</code> on <code>nb-chart</code> for static feedback. The same setting applies automatically when the system requests reduced motion.</p>
+    <p class="desc">Hover, press or tap an item to highlight it. Use Tab to focus each value. Set <code>animation="none"</code> on <code>nb-chart</code> for static feedback. The same setting applies automatically when the system requests reduced motion.</p>
     <div class="code-box">
       <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
       <pre><code class="lang-html">&lt;script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/chart.js"&gt;&lt;/script&gt;
@@ -570,7 +570,7 @@ btn.addEventListener('click', () => {
 &lt;/nb-chart&gt;</code></pre>
     </div>
     <h3>Donut charts</h3>
-    <p class="desc">With multiple values, each slice represents its share of the sum. The center shows the total and the legend lists every value. With one value, the ring shows progress between <code>min</code> and <code>max</code>.</p>
+    <p class="desc">With multiple values, the center shows the total. Hover over a slice or its legend entry to highlight both and see the slice's value and percentage in the center. The same details appear when you focus the legend with Tab. The total returns when you move away or leave the legend. With one value, the ring shows progress between <code>min</code> and <code>max</code>.</p>
     <div class="preview-box">
       <div class="preview-header">Progress toward a goal</div>
       <div class="preview-content stack">

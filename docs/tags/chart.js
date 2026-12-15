@@ -34,15 +34,18 @@
     return color && CSS.supports('color', color) ? color : '';
   }
 
+  function numberFormat(chart, options) {
+    const lang = chart.closest('[lang]')?.lang || document.documentElement.lang || undefined;
+    try {
+      return new Intl.NumberFormat(lang, options);
+    } catch {
+      return new Intl.NumberFormat(undefined, options);
+    }
+  }
+
   function formatter(chart) {
     const unit = chart.getAttribute('unit');
-    const lang = chart.closest('[lang]')?.lang || document.documentElement.lang || undefined;
-    let format;
-    try {
-      format = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
-    } catch {
-      format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
-    }
+    const format = numberFormat(chart, { maximumFractionDigits: 2 });
     return n => format.format(n) + (unit ? ' ' + unit : '');
   }
 
@@ -105,6 +108,7 @@
 
     const total = samples.reduce((sum, sample) => sum + sample.number, 0);
     if (!Number.isFinite(total) || samples.some(sample => sample.number < 0)) return;
+    const percent = numberFormat(chart, { style: 'percent', maximumFractionDigits: 1 });
     const legend = element(doc, 'ul', 'nb-legend');
     const segments = [];
     let sum = 0;
@@ -113,7 +117,12 @@
       const row = element(doc, 'li', '', sample.label);
       row.tabIndex = 0;
       row.style.setProperty('--segment-color', color);
-      row.append(element(doc, 'strong', '', value(sample.number)));
+      const amount = value(sample.number);
+      const detail = element(doc, 'span', 'nb-donut-detail');
+      const detailValue = element(doc, 'b', '', amount);
+      detailValue.setAttribute('aria-hidden', 'true');
+      detail.append(detailValue, element(doc, 'small', '', percent.format(total ? sample.number / total : 0)));
+      row.append(element(doc, 'strong', '', amount), detail);
       if (sample.number > 0) {
         const start = sum / total;
         sum += sample.number;
@@ -126,8 +135,10 @@
       legend.append(row);
     });
     ring.style.background = total ? 'conic-gradient(' + segments.join(', ') + ')' : 'var(--none-color)';
-    const center = element(doc, 'strong', '', value(total));
-    center.prepend(element(doc, 'small', '', 'Total'));
+    const center = element(doc, 'strong');
+    const totalLabel = element(doc, 'span', 'nb-donut-total', value(total));
+    totalLabel.prepend(element(doc, 'small', '', 'Total'));
+    center.append(totalLabel);
     ring.append(center);
     view.append(legend);
     return view;

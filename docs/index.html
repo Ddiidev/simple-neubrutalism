@@ -564,6 +564,32 @@ btn.addEventListener('click', () => {
   &lt;figcaption&gt;Weekly goal&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
     </div>
+    <h3>Area chart</h3>
+    <p class="desc">The optional <code>chart.js</code> module draws a smooth SVG curve through numeric samples. Hover, tap or use Tab to read each point. Try the <a href="./playground/index.html#area">tide and weather example</a> with a highlighted interval, weather icons and a time marker.</p>
+    <div class="preview-box">
+      <div class="preview-header">Water level · sample data</div>
+      <div class="preview-content stack">
+        <nb-chart chart="area" min="0" max="2" unit="m" aria-label="Water level in meters">
+          <data x="6" value="1.46" label="6h"></data>
+          <data x="8" value="1.77" label="8h" note="High" below></data>
+          <data x="12" value="0.96" label="12h"></data>
+          <data x="14" value="0.68" label="14h" note="Low"></data>
+          <data x="18" value="1.51" label="18h"></data>
+        </nb-chart>
+      </div>
+    </div>
+    <p class="desc">Provide at least two samples within the range. Set <code>x</code> in increasing order, or omit it for equal spacing. Use <code>note</code> for a persistent label and <code>below</code> to place it under the point. Set <code>--chart-color</code> and <code>--chart-height</code> to customize the plot.</p>
+    <div class="code-box">
+      <div class="code-header"><span>HTML</span><button class="copy-btn">Copy</button></div>
+      <pre><code class="lang-html">&lt;script defer src="https://ddiidev.github.io/simple-neubrutalism/tags/chart.js"&gt;&lt;/script&gt;
+&lt;nb-chart chart="area" min="0" max="2" unit="m" aria-label="Water level in meters"&gt;
+  &lt;data x="6" value="1.46" label="6h"&gt;&lt;/data&gt;
+  &lt;data x="8" value="1.77" label="8h" note="High" below&gt;&lt;/data&gt;
+  &lt;data x="12" value="0.96" label="12h"&gt;&lt;/data&gt;
+  &lt;data x="14" value="0.68" label="14h" note="Low"&gt;&lt;/data&gt;
+  &lt;data x="18" value="1.51" label="18h"&gt;&lt;/data&gt;
+&lt;/nb-chart&gt;</code></pre>
+    </div>
   </section>
 
   <!-- ========== LOADING ========== -->
@@ -1059,6 +1085,7 @@ modal.close();  // close
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script src="tags/modal.js"></script>
   <script src="tags/tabs.js"></script>
+  <script src="tags/chart.js"></script>
   <script src="tags/select.js"></script>
   <script src="./tags/datetime.js"></script>
   <script src="docs.js"></script>

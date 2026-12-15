@@ -8,6 +8,45 @@ function sessionChart(type) {
 </ul>`;
 }
 
+const tideChart = `<nb-chart chart="area" min="0" max="2" unit="m" lang="pt-BR"
+          style="--font-family: Arial, sans-serif">
+  <h3>Maré e tempo ao longo do dia</h3>
+  <mark from="14" to="17">Melhor horário</mark>
+  <span x="16.4">agora</span>
+
+  <data x="6" value="1.46" label="6h">
+    <svg width="21" height="21" aria-label="Chuva"><use href="#chuva"/></svg>27°
+  </data>
+  <data x="8.13" value="1.77" label="8h" note="Alta 8h08" below>
+    <svg width="21" height="21" aria-label="Chuva"><use href="#chuva"/></svg>29°
+  </data>
+  <data x="10" value="1.52" label="10h">
+    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
+  </data>
+  <data x="12" value="0.96" label="12h">
+    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
+  </data>
+  <data x="14.03" value="0.68" label="14h" note="Baixa 14h02">
+    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>31°
+  </data>
+  <data x="16" value="1.01" label="16h">
+    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>29°
+  </data>
+  <data x="18" value="1.51" label="18h">
+    <svg width="21" height="21" aria-label="Sol"><use href="#sol"/></svg>28°
+  </data>
+</nb-chart>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  </symbol>
+  <symbol id="chuva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M5 15a6 6 0 1 1 10-7 5 5 0 0 1 5 8M8 14v2m4-1v2m4-3v2M8 20v.5m4 .5v1m4-2v.5"/>
+  </symbol>
+</svg>`;
+
 const examples = {
   buttons: {
     title: 'Botões',
@@ -96,6 +135,11 @@ const examples = {
   <figcaption class="margin-top">Meta semanal</figcaption>
 </figure>`
   },
+  area: {
+    title: 'Gráficos',
+    hint: 'Dados ilustrativos. Toque em um horário ou use Tab para ver a altura. Edite value para mudar a curva e from e to para ajustar a faixa.',
+    html: tideChart
+  },
   utilities: {
     title: 'Modificadores',
     hint: 'Combine border, radius e shadow. Para testar o raio do tema, remova o atributo radius de um botão.',
@@ -155,6 +199,15 @@ if (location.protocol === 'file:') preview.sandbox.add('allow-same-origin');
 
 function render() {
   const url = new URL('../' + stylesheet(), location.href);
+  let html = editor.value;
+  if (current === 'area') {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const Chart = customElements.get('nb-chart');
+    template.content.querySelectorAll('nb-chart').forEach(chart => Chart?.render(chart));
+    html = template.innerHTML;
+  }
+  preview.dataset.example = current;
   preview.srcdoc = `<!doctype html>
 <html lang="pt-BR" class="${dark ? 'dark-mode' : ''}">
 <head>
@@ -166,7 +219,7 @@ function render() {
     ${current === 'scoped' ? 'body { background: white; color: black; }' : ''}
   </style>
 </head>
-<body><main>${editor.value}</main></body>
+<body><main>${html}</main></body>
 </html>`;
 }
 
@@ -177,6 +230,9 @@ function chooseExample() {
   editor.value = drafts.get(current) ?? example.html;
   $('#example-title').textContent = example.title;
   $('#hint').textContent = example.hint;
+  $('#editor-help').textContent = current === 'area'
+    ? 'A cópia inclui o CSS e o módulo chart.js, que desenha a curva. A prévia não executa scripts do editor.'
+    : 'A cópia inclui o link do CSS e os ajustes. A prévia não executa scripts.';
   document.title = example.title + ' · Playground · Simple Neubrutalism';
   const types = $('#chart-types');
   const selected = types.querySelector('a[href="#' + current + '"]');
@@ -241,7 +297,7 @@ $('#copy').onclick = () => {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${examples[current].title}</title>
-  <link rel="stylesheet" href="${hostedBase + stylesheet()}">
+  <link rel="stylesheet" href="${hostedBase + stylesheet()}">${current === 'area' ? `\n  <script defer src="${hostedBase}tags/chart.js"></script>` : ''}
   <style>
 ${customStyles()}
   </style>

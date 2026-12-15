@@ -12,6 +12,7 @@ const distTagsDir = path.join(distDir, 'tags');
 const interactiveScripts = [
   'modal.js',
   'tabs.js',
+  'chart.js',
   'select.js',
   'datetime.js'
 ];

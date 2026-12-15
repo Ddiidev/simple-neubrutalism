@@ -11,6 +11,7 @@
   var scriptPaths = [
     'tags/modal.js',
     'tags/tabs.js',
+    'tags/chart.js',
     'tags/select.js',
     'tags/datetime.js'
   ];

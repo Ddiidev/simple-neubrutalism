@@ -98,3 +98,158 @@
   color: var(--font-color);
   font-size: 1.3rem;
 }
+
+/* Area charts use a scalable path and independently sized HTML labels. */
+nb-chart[chart="area"] {
+  display: block;
+  container-type: inline-size;
+  color: var(--font-color);
+  --line: var(--chart-color, var(--nb-chart-line));
+}
+
+nb-chart[chart="area"] > h3 { margin: 0; font-size: 1.1rem; }
+nb-chart[chart="area"] > data { display: block; }
+nb-chart[chart="area"] > data::before { content: attr(label) " "; }
+nb-chart[chart="area"] > data::after { content: " " attr(value); }
+
+nb-chart .nb-plot {
+  position: relative;
+  height: var(--chart-height, 9rem);
+  margin: 3em 1.5em 2.25em var(--chart-gutter, 5em);
+  font-size: .875rem;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+nb-chart .nb-plot.nb-has-header { margin-top: 7.4em; }
+nb-chart .nb-plot > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  fill: var(--line);
+}
+nb-chart .nb-plot > svg path:first-child { opacity: .12; }
+nb-chart .nb-plot > svg path:last-child {
+  stroke: var(--line);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+nb-chart .nb-gridline {
+  position: absolute;
+  right: 100%;
+  padding-right: .65em;
+  transform: translateY(50%);
+}
+nb-chart .nb-guide {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid currentColor;
+  opacity: .18;
+  border-radius: 0;
+}
+nb-chart .nb-guide:first-child { opacity: .55; }
+
+nb-chart .nb-plot > mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--primary-color) 35%, transparent);
+  color: inherit;
+  border-radius: 0;
+}
+nb-chart .nb-band-title {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 100%;
+  height: 2.2em;
+  padding: .4em .5em 0;
+  background: inherit;
+  border-radius: var(--nb-radius) var(--nb-radius) 0 0;
+  text-align: center;
+  font-weight: bold;
+}
+nb-chart .nb-plot > span[x] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: end;
+  padding: 0 0 .2em .3em;
+  border-left: 1px solid;
+  border-radius: 0;
+  font-weight: bold;
+}
+
+nb-chart .nb-plot > data {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2em;
+  transform: translateX(-50%);
+  text-align: center;
+  cursor: crosshair;
+}
+nb-chart .nb-header, nb-chart .nb-tick, nb-chart .nb-reading {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+nb-chart .nb-header {
+  bottom: calc(100% + 3.35em);
+  display: grid;
+  justify-items: center;
+  gap: .35em;
+  font-weight: bold;
+}
+nb-chart .nb-tick { top: calc(100% + .8em); }
+nb-chart .nb-reading {
+  top: var(--point-y);
+  transform: translate(-50%, calc(-100% - .65em));
+  line-height: 1.25;
+  text-shadow: 0 1px 2px var(--background-color);
+}
+nb-chart .nb-reading strong { display: block; }
+nb-chart data[below] .nb-reading { transform: translate(-50%, .65em); }
+nb-chart .nb-plot > data::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: var(--point-y);
+  transform: translate(-50%, -50%);
+  width: .7em;
+  height: .7em;
+  background: var(--line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--background-color);
+}
+nb-chart .nb-plot > data:not([note]):not(:hover, :focus) .nb-reading,
+nb-chart .nb-plot > data:not([note]):not(:hover, :focus)::after { opacity: 0; }
+nb-chart .nb-plot > data:is(:hover, :focus) { z-index: 1; }
+nb-chart .nb-plot > data:is(:hover, :focus) .nb-reading {
+  padding: .25em .45em;
+  background: var(--font-color);
+  color: var(--background-color);
+  text-shadow: none;
+}
+nb-chart .nb-plot > data:last-child .nb-reading { left: auto; right: 0; translate: 50%; }
+
+@container (max-width: 480px) {
+  nb-chart .nb-plot { font-size: .78rem; height: var(--chart-height, 10.5rem); }
+  nb-chart .nb-band-title { left: auto; right: 0; transform: none; }
+  nb-chart .nb-reading {
+    background: color-mix(in srgb, var(--background-color) 90%, transparent);
+    padding: .15em .3em;
+  }
+}
+@container (max-width: 350px) {
+  nb-chart[chart="area"] > h3 { font-size: 1rem; }
+  nb-chart .nb-plot { margin-left: var(--chart-gutter, 3.8em); font-size: .75rem; }
+  nb-chart .nb-reading strong { white-space: normal; }
+  nb-chart .nb-reading { width: min-content; }
+}
